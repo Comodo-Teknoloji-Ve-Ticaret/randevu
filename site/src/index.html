@@ -110,14 +110,14 @@
             <div class="mock-body">
               <div class="notif">
                 <span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
-                <div><small>Yeni online randevu</small><b>Elif Kaya · Yarın 14:30</b><span>Saç kesimi + fön · Ayşe</span></div>
+                <div><small>Yeni online randevu</small><b>Selin Aydın · Yarın 14:30</b><span>Saç kesimi + fön · Ayşe</span></div>
               </div>
               <div class="agenda">
                 <div class="agenda-head">Ayşe Yılmaz · Bugün <em>8 randevu</em></div>
                 <div class="slot"><time>09:30</time><div><b>Zeynep Arıkan</b><span>Dip boya</span></div><span class="tag done">Geldi</span></div>
                 <div class="slot"><time>11:00</time><div><b>Mert Kaya</b><span>Saç kesimi</span></div><span class="tag ok">Onaylandı</span></div>
                 <div class="slot free"><time>13:30</time><div>Boş · online randevuya açık</div></div>
-                <div class="slot"><time>14:30</time><div><b>Elif Kaya</b><span>Kesim + fön</span></div><span class="tag new">Yeni</span></div>
+                <div class="slot"><time>14:30</time><div><b>Selin Aydın</b><span>Kesim + fön</span></div><span class="tag new">Yeni</span></div>
               </div>
               <div class="stats">
                 <div><small>Bugün</small><b>12 randevu</b></div>
@@ -147,14 +147,23 @@
           <div><span class="eyebrow">Sektörler</span><h2>Randevuyla çalışan her salon için</h2></div>
           <p>Çalışma düzeninize uygun online randevu sayfası; müşterileriniz boş saatleri görüp randevusunu kendisi alsın.</p>
         </div>
-        <div class="sectors">
-          <div class="sector" style="background-image:url(assets/sektor/kuafor.webp)"><small>Online randevu</small><b>Kadın kuaförü</b></div>
-          <div class="sector" style="background-image:url(assets/sektor/berber.webp)"><small>Online randevu</small><b>Berber</b></div>
-          <div class="sector" style="background-image:url(assets/sektor/guzellik.webp)"><small>Online randevu</small><b>Güzellik merkezi</b></div>
-          <div class="sector" style="background-image:url(assets/sektor/tirnak.webp)"><small>Online randevu</small><b>Tırnak stüdyosu</b></div>
-          <div class="sector" style="background-image:url(assets/sektor/cilt.webp)"><small>Online randevu</small><b>Cilt bakımı &amp; lazer</b></div>
-          <div class="sector" style="background-image:url(assets/sektor/spa.webp)"><small>Online randevu</small><b>Spa &amp; masaj</b></div>
-          <div class="sector" style="background-image:url(assets/sektor/klinik.webp)"><small>Online randevu</small><b>Klinik</b></div>
+        <div class="sectors" aria-label="Sektörler — tıklayınca WhatsApp'tan bilgi alın">
+          <div class="sectors-track">
+            <a class="sector" href="{{waNumber}}?text=Merhaba%2C%20kad%C4%B1n%20kuaf%C3%B6r%C3%BCm%20i%C3%A7in%20RandevunHaz%C4%B1r%20online%20randevu%20sistemi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Kadın kuaförü için WhatsApp'tan bilgi alın" style="background-image:url(assets/sektor/kuafor.webp)"><small>Online randevu</small><b>Kadın kuaförü</b><span class="sector-go">WhatsApp'tan bilgi al →</span></a>
+            <a class="sector" href="{{waNumber}}?text=Merhaba%2C%20berber%20d%C3%BCkk%C3%A2n%C4%B1m%20i%C3%A7in%20RandevunHaz%C4%B1r%20online%20randevu%20sistemi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Berber için WhatsApp'tan bilgi alın" style="background-image:url(assets/sektor/berber.webp)"><small>Online randevu</small><b>Berber</b><span class="sector-go">WhatsApp'tan bilgi al →</span></a>
+            <a class="sector" href="{{waNumber}}?text=Merhaba%2C%20g%C3%BCzellik%20merkezim%20i%C3%A7in%20RandevunHaz%C4%B1r%20online%20randevu%20sistemi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Güzellik merkezi için WhatsApp'tan bilgi alın" style="background-image:url(assets/sektor/guzellik.webp)"><small>Online randevu</small><b>Güzellik merkezi</b><span class="sector-go">WhatsApp'tan bilgi al →</span></a>
+            <a class="sector" href="{{waNumber}}?text=Merhaba%2C%20t%C4%B1rnak%20st%C3%BCdyom%20i%C3%A7in%20RandevunHaz%C4%B1r%20online%20randevu%20sistemi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Tırnak stüdyosu için WhatsApp'tan bilgi alın" style="background-image:url(assets/sektor/tirnak.webp)"><small>Online randevu</small><b>Tırnak stüdyosu</b><span class="sector-go">WhatsApp'tan bilgi al →</span></a>
+            <a class="sector" href="{{waNumber}}?text=Merhaba%2C%20cilt%20bak%C4%B1m%20ve%20lazer%20merkezim%20i%C3%A7in%20RandevunHaz%C4%B1r%20online%20randevu%20sistemi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Cilt bakımı ve lazer için WhatsApp'tan bilgi alın" style="background-image:url(assets/sektor/cilt.webp)"><small>Online randevu</small><b>Cilt bakımı &amp; lazer</b><span class="sector-go">WhatsApp'tan bilgi al →</span></a>
+            <a class="sector" href="{{waNumber}}?text=Merhaba%2C%20spa%20ve%20masaj%20salonum%20i%C3%A7in%20RandevunHaz%C4%B1r%20online%20randevu%20sistemi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Spa ve masaj için WhatsApp'tan bilgi alın" style="background-image:url(assets/sektor/spa.webp)"><small>Online randevu</small><b>Spa &amp; masaj</b><span class="sector-go">WhatsApp'tan bilgi al →</span></a>
+            <a class="sector" href="{{waNumber}}?text=Merhaba%2C%20klini%C4%9Fim%20i%C3%A7in%20RandevunHaz%C4%B1r%20online%20randevu%20sistemi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Klinik için WhatsApp'tan bilgi alın" style="background-image:url(assets/sektor/klinik.webp)"><small>Online randevu</small><b>Klinik</b><span class="sector-go">WhatsApp'tan bilgi al →</span></a>
+            <a class="sector" href="{{waNumber}}?text=Merhaba%2C%20kad%C4%B1n%20kuaf%C3%B6r%C3%BCm%20i%C3%A7in%20RandevunHaz%C4%B1r%20online%20randevu%20sistemi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="background-image:url(assets/sektor/kuafor.webp)"><small>Online randevu</small><b>Kadın kuaförü</b><span class="sector-go">WhatsApp'tan bilgi al →</span></a>
+            <a class="sector" href="{{waNumber}}?text=Merhaba%2C%20berber%20d%C3%BCkk%C3%A2n%C4%B1m%20i%C3%A7in%20RandevunHaz%C4%B1r%20online%20randevu%20sistemi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="background-image:url(assets/sektor/berber.webp)"><small>Online randevu</small><b>Berber</b><span class="sector-go">WhatsApp'tan bilgi al →</span></a>
+            <a class="sector" href="{{waNumber}}?text=Merhaba%2C%20g%C3%BCzellik%20merkezim%20i%C3%A7in%20RandevunHaz%C4%B1r%20online%20randevu%20sistemi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="background-image:url(assets/sektor/guzellik.webp)"><small>Online randevu</small><b>Güzellik merkezi</b><span class="sector-go">WhatsApp'tan bilgi al →</span></a>
+            <a class="sector" href="{{waNumber}}?text=Merhaba%2C%20t%C4%B1rnak%20st%C3%BCdyom%20i%C3%A7in%20RandevunHaz%C4%B1r%20online%20randevu%20sistemi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="background-image:url(assets/sektor/tirnak.webp)"><small>Online randevu</small><b>Tırnak stüdyosu</b><span class="sector-go">WhatsApp'tan bilgi al →</span></a>
+            <a class="sector" href="{{waNumber}}?text=Merhaba%2C%20cilt%20bak%C4%B1m%20ve%20lazer%20merkezim%20i%C3%A7in%20RandevunHaz%C4%B1r%20online%20randevu%20sistemi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="background-image:url(assets/sektor/cilt.webp)"><small>Online randevu</small><b>Cilt bakımı &amp; lazer</b><span class="sector-go">WhatsApp'tan bilgi al →</span></a>
+            <a class="sector" href="{{waNumber}}?text=Merhaba%2C%20spa%20ve%20masaj%20salonum%20i%C3%A7in%20RandevunHaz%C4%B1r%20online%20randevu%20sistemi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="background-image:url(assets/sektor/spa.webp)"><small>Online randevu</small><b>Spa &amp; masaj</b><span class="sector-go">WhatsApp'tan bilgi al →</span></a>
+            <a class="sector" href="{{waNumber}}?text=Merhaba%2C%20klini%C4%9Fim%20i%C3%A7in%20RandevunHaz%C4%B1r%20online%20randevu%20sistemi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="background-image:url(assets/sektor/klinik.webp)"><small>Online randevu</small><b>Klinik</b><span class="sector-go">WhatsApp'tan bilgi al →</span></a>
+          </div>
         </div>
       </div>
     </section>

@@ -51,6 +51,7 @@ const phoneDigits = String(cfg.phone ?? '').replace(/\D/g, '')
 const telHref = phoneDigits ? 'tel:+' + (phoneDigits.startsWith('0') ? '9' + phoneDigits : phoneDigits) : wa
 
 const values = {
+  waNumber: esc(`https://wa.me/${digits || '90XXXXXXXXXX'}`),
   phone: esc(cfg.phone || 'WhatsApp'),
   telHref: esc(telHref),
   gtmHead,
