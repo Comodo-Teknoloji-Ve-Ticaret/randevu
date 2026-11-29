@@ -29,7 +29,9 @@ node site/build.mjs
 Not: Ekransız (headless) Chrome'un `<video>` öğesi bu dosyayı yalnız arka planla çizebiliyor; bu bir test kısıtı.
 Dosyayı doğrulamak için macOS'te `qlmanage -t` ya da QuickTime kullanın.
 Uygulama ekranları değişirse `assets/shots/` ve `video/frames/` görüntülerini yeniden alın (ekranlarda ürün adı da görünür).
-"Salonunuz cebinizde" bölümündeki telefon ekranları (`assets/shots/tel-*.webp`) tek komutla yeniden alınır:
+Tasarım: kurumsal, sade (İsviçre/minimal); renkler logodan — lacivert `#122E50`, turkuaz `#1F9781`, düğme `#0E7C69` (beyazla 5.1:1).
+Fiyat tek kartta; aylık/yıllık seçimi JS gerektirmez (radyo + CSS).
+Telefon ekranları (`assets/shots/tel-*.webp`) tek komutla yeniden alınır:
 `cd frontend && npx vite --port 5317` açıkken `node scripts/site-phone-shots.mjs`.
 
 Fiyatlar `site.config.json`'da: `priceMonthly` ve `priceYearly` (365 gün). Yıllığın aylık ortalaması, 12 aylık
