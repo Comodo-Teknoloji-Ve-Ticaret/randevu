@@ -82,10 +82,13 @@ export function buildTourSteps({ role, name, nav, mobileNav, hasBranches, mobile
     if (!page) continue
     if (!mobile) { steps.push({ id: path, ...page, target: `.sidebar [data-tour="${path}"]` }); continue }
     const direct = mobileNav.includes(path)
+    const text = path === '/takvim'
+      ? 'Günlük takviminiz; üstteki şeritten personel seçin. Randevu eklemek için + düğmesine ya da boş bir saate dokunun; randevuyu açmak için üzerine dokunun. Taşımak için randevuya basılı tutup sürükleyin.'
+      : page.text
     steps.push({
       id: path,
       title: page.title,
-      text: direct ? page.text : `${page.text} Telefonda bu sayfa alttaki "Daha fazla" menüsünde.`,
+      text: direct ? text : `${text} Telefonda bu sayfa alttaki "Daha fazla" menüsünde.`,
       target: `.bottom-nav [data-tour="${direct ? path : '/daha'}"]`,
     })
   }

@@ -93,22 +93,22 @@ export default function StaffPage() {
         </div>
         <div className="table-wrap" style={{ marginTop: 8 }}>
           <table className="table">
-            <thead><tr><th>#</th><th>Personel</th><th style={{ width: '34%' }}>Ciro</th><th className="r">İşlem</th><th className="r">Ürün</th><th className="r">Prim</th></tr></thead>
+            <thead><tr><th className="m-hide">#</th><th>Personel</th><th style={{ width: '34%' }}>Ciro</th><th className="r m-hide">İşlem</th><th className="r m-hide">Ürün</th><th className="r">Prim</th></tr></thead>
             <tbody>
               {ranked.map((s, i) => {
                 const x = stats.get(s.id)!
                 return (
                   <tr key={s.id} className="clickable" onClick={() => setOpen(s)}>
-                    <td className="muted num">{i + 1}</td>
-                    <td><div className="row" style={{ gap: 10 }}><Avatar name={s.name} color={s.color} size={30} /><div><div className="t-strong">{s.name}</div><div className="t-small muted">{s.commissionMode === 'tiered' ? 'Kademeli prim' : 'Kategori primi'}</div></div></div></td>
+                    <td className="muted num m-hide">{i + 1}</td>
+                    <td><div className="row" style={{ gap: 10 }}><Avatar name={s.name} color={s.color} size={30} /><div><div className="t-strong">{s.name}</div><div className="t-small muted m-hide">{s.commissionMode === 'tiered' ? 'Kademeli prim' : 'Kategori primi'}</div></div></div></td>
                     <td>
                       <div className="row" style={{ gap: 10 }}>
-                        <div className="perf-bar"><i style={{ width: `${(x.revenue / top) * 100}%`, background: s.color }} /></div>
-                        <b className="num" style={{ minWidth: 92, textAlign: 'right' }}>{formatTRY(Math.round(x.revenue / 100) * 100)}</b>
+                        <div className="perf-bar m-hide"><i style={{ width: `${(x.revenue / top) * 100}%`, background: s.color }} /></div>
+                        <b className="num" style={{ marginLeft: 'auto', textAlign: 'right' }}>{formatTRY(Math.round(x.revenue / 100) * 100)}</b>
                       </div>
                     </td>
-                    <td className="r num">{x.services}</td>
-                    <td className="r num">{x.products}</td>
+                    <td className="r num m-hide">{x.services}</td>
+                    <td className="r num m-hide">{x.products}</td>
                     <td className="r num t-strong">{formatTRY(x.commission.total)}</td>
                   </tr>
                 )

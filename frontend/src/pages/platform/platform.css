@@ -39,3 +39,14 @@
 .lic-banner.grace svg { color: var(--danger); }
 @media (max-width: 768px) { .lic-banner { padding: 8px 14px; font-size: 12px; } }
 .plat-table .t-small { white-space: nowrap; }
+/* Telefonda İşletmeler tablosu: her satır bir kart (işletme · lisans · durum + işlemler) */
+@media (max-width: 768px) {
+  .plat-table thead { display: none; }
+  .plat-table, .plat-table tbody { display: block; }
+  .plat-table tr { display: grid; grid-template-columns: 1fr auto; gap: 10px 8px; padding: 14px 4px; border-bottom: 1px solid var(--line); align-items: center; }
+  .plat-table td { display: block; padding: 0; border: none; min-width: 0; }
+  .plat-table td:nth-child(1), .plat-table td:nth-child(2) { grid-column: 1 / -1; }
+  .plat-table td:nth-child(3), .plat-table td:nth-child(4), .plat-table td:nth-child(5) { display: none; }
+  .plat-table td:nth-child(7) .row { justify-content: flex-end; }
+  .plat-table .t-small { white-space: normal; }
+}

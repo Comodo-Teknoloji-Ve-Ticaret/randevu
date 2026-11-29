@@ -403,14 +403,14 @@ function ExpensesTab() {
         </div>
         <div className="table-wrap">
           <table className="table">
-            <thead><tr><th>Tarih</th><th>Kategori</th><th>Açıklama</th><th>Ödeme</th><th className="r">Tutar</th></tr></thead>
+            <thead><tr><th>Tarih</th><th>Kategori</th><th className="m-hide">Açıklama</th><th className="m-hide">Ödeme</th><th className="r">Tutar</th></tr></thead>
             <tbody>
               {list.map((e) => (
                 <tr key={e.id}>
                   <td className="muted">{formatDate(e.date)}</td>
-                  <td>{e.category}</td>
-                  <td className="muted">{e.note}</td>
-                  <td>{METHOD_LABEL[e.method]}{e.accountId && <span className="muted t-small"> · {accName(e.accountId)}</span>}</td>
+                  <td>{e.category}{e.note && <div className="t-small muted m-only">{e.note}</div>}</td>
+                  <td className="muted m-hide">{e.note}</td>
+                  <td className="m-hide">{METHOD_LABEL[e.method]}{e.accountId && <span className="muted t-small"> · {accName(e.accountId)}</span>}</td>
                   <td className="r num t-strong">{formatTRY(e.amount)}</td>
                 </tr>
               ))}

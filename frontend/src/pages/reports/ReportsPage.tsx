@@ -143,16 +143,16 @@ export default function ReportsPage() {
         </div>
         <div className="table-wrap" style={{ marginTop: 8 }}>
           <table className="table">
-            <thead><tr><th>Personel</th><th className="r">İşlem</th><th style={{ width: '32%' }}>Ciro</th><th className="r">Prim</th></tr></thead>
+            <thead><tr><th>Personel</th><th className="r m-hide">İşlem</th><th style={{ width: '32%' }}>Ciro</th><th className="r">Prim</th></tr></thead>
             <tbody>
               {r.staff.map((s) => (
                 <tr key={s.staff.id}>
                   <td><div className="row" style={{ gap: 10 }}><Avatar name={s.staff.name} color={s.staff.color} size={30} /><div><div className="t-strong">{s.staff.name}</div><div className="t-small muted">{s.staff.title}</div></div></div></td>
-                  <td className="r num">{s.services}</td>
+                  <td className="r num m-hide">{s.services}</td>
                   <td>
                     <div className="row" style={{ gap: 10 }}>
-                      <div className="bl-track" style={{ flex: 1 }}><i style={{ width: `${(s.revenue / Math.max(1, r.staff[0]?.revenue ?? 1)) * 100}%` }} /></div>
-                      <b className="num" style={{ minWidth: 90, textAlign: 'right' }}>{formatTRY(s.revenue)}</b>
+                      <div className="bl-track m-hide" style={{ flex: 1 }}><i style={{ width: `${(s.revenue / Math.max(1, r.staff[0]?.revenue ?? 1)) * 100}%` }} /></div>
+                      <b className="num" style={{ marginLeft: 'auto', textAlign: 'right' }}>{formatTRY(s.revenue)}</b>
                     </div>
                   </td>
                   <td className="r num t-strong">{formatTRY(s.commission)}</td>

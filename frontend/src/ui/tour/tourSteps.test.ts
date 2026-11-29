@@ -31,6 +31,7 @@ describe('tanıtım turu adımları', () => {
   it('telefonda alt menüde olmayan sayfaları "Daha fazla" üzerinden gösterir', () => {
     const s = buildTourSteps({ role: 'owner', name: 'Z', nav: SALON_NAV, mobileNav: MOBILE_NAV, hasBranches: false, mobile: true })
     expect(s.find((x) => x.id === '/takvim')!.target).toBe('.bottom-nav [data-tour="/takvim"]')
+    expect(s.find((x) => x.id === '/takvim')!.text).toMatch(/basılı tut/)
     const stock = s.find((x) => x.id === '/stok')!
     expect(stock.target).toBe('.bottom-nav [data-tour="/daha"]')
     expect(stock.text).toMatch(/Daha fazla/)

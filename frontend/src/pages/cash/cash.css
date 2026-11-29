@@ -66,7 +66,7 @@
 @media (max-width: 560px) {
   .tl { flex-wrap: wrap; }
   .tl-main { flex-basis: calc(100% - 44px); }
-  .tl-price { margin-left: 42px; }
+  .tl .tl-price { margin-left: 42px; } /* yalnız adisyon satırı; indirim/bahşiş alanlarını sağa itmesin */
 }
 
 .payers-card { margin-top: 16px; }

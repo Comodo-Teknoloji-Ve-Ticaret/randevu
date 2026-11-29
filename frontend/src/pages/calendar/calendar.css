@@ -58,7 +58,8 @@
 
 /* ---------- Appointment card ---------- */
 .ap {
-  position: absolute; z-index: 3; border-radius: 10px; padding: 5px 8px 6px; overflow: hidden; cursor: grab; user-select: none; touch-action: none;
+  position: absolute; z-index: 3; border-radius: 10px; padding: 5px 8px 6px; overflow: hidden; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  /* Parmakla kaydırmaya izin ver: dokunmatikte taşımak için basılı tutulur (TimeGrid) */ touch-action: manipulation;
   background: var(--c-bg); color: var(--c-fg); border: 1px solid color-mix(in srgb, var(--c-bd) 22%, transparent); border-left: var(--card-border-w) solid var(--c-bd);
   display: flex; flex-direction: column; gap: 1px; transition: box-shadow 0.15s, transform 0.04s, opacity 0.15s;
   font-size: 12px; line-height: 1.3;
@@ -108,7 +109,11 @@
   .cal-kpis .kpi:nth-child(n + 4) { display: none; }
 }
 @media (max-width: 768px) {
-  .cal-page { height: calc(100vh - 56px) !important; padding: 12px 12px calc(76px + env(safe-area-inset-bottom)); gap: 10px; }
+  /* Telefonda tek kaydırma: takvim sayfayla birlikte kayar (iç içe kaydırma yok, adres çubuğu gizlenebilir) */
+  .cal-page { height: auto !important; padding: 12px 12px calc(76px + env(safe-area-inset-bottom)); gap: 10px; }
+  .tg { flex: none; }
+  .tg-scroll { overflow: visible; }
+  .tg-head { position: static; }
   .cal-date h1 { font-size: 17px; margin: 0 2px; }
   .cal-date h1 small { display: none; }
   .cal-toolbar .hide-m { display: none; }
@@ -118,7 +123,7 @@
   .cal-kpis .kpi b { font-size: 15px; }
   .cal-kpis .kpi span { font-size: 11px; }
   .occ-bar { display: none; }
-  .staff-strip { display: flex; }
+  .staff-strip { display: flex; position: sticky; top: 56px; z-index: 15; margin: 0 -12px; padding: 8px 12px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); }
   .tg-hours { width: 44px; }
   .tg-corner { width: 44px; }
   .fab { display: grid; place-items: center; position: fixed; right: 18px; bottom: calc(84px + env(safe-area-inset-bottom)); width: 56px; height: 56px; border-radius: 18px; border: none; background: var(--accent); color: var(--accent-contrast); box-shadow: 0 14px 30px -10px var(--accent); z-index: 25; }
@@ -153,3 +158,8 @@
 .pending-day { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
 .pending-date { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
 .pending-row { align-items: flex-start; }
+/* Dokunmatik ekranda uzatma tutamacı parmakla yakalanabilir büyüklükte */
+@media (pointer: coarse) {
+  .ap-resize { height: 16px; }
+  .ap-resize::after { opacity: 0.3; }
+}

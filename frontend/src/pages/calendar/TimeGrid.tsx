@@ -1,5 +1,5 @@
 import { CheckCircle2, Clock3, Globe, Footprints, Sparkles, UserX } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { STATUS_LABEL } from '../../application/appointmentService'
 import { toHHMM } from '../../domain/time'
 import type { Appointment, CategoryKey, Customer, TimeBlock } from '../../domain/types'
@@ -42,6 +42,10 @@ interface Props {
 type Drag =
   | { kind: 'move'; id: string; dx: number; dy: number; startX: number; startY: number; grabOffset: number; colKey: string; start: number; active: boolean }
   | { kind: 'resize'; id: string; startY: number; end: number; active: boolean }
+
+/** Dokunmatikte taşıma/uzatma için basılı tutma süresi; daha kısa dokunuş açar, parmak kayarsa sayfa kayar. */
+const LONG_PRESS_MS = 450
+const TOUCH_SLOP = 8
 
 /** Aynı sütunda çakışan randevuları yan yana şeritlere dağıtır. */
 function layoutLanes(list: Appointment[]): Map<string, { lane: number; lanes: number }> {
@@ -89,6 +93,56 @@ export function TimeGrid({ columns, range, data, nowMin, selectedId, onSlotClick
   const [hover, setHover] = useState<{ colKey: string; start: number } | null>(null)
   const dragRef = useRef<Drag | null>(null)
   dragRef.current = drag
+  /** Sürükleme bitince hemen ardından gelen tıklama "yeni randevu" açmasın */
+  const lastDragEnd = useRef(0)
+  /**
+   * Dokunmatikte kısa dokunulan randevu. Detay, parmak kalkınca değil tarayıcının tıklama olayında açılır:
+   * aksi hâlde aynı dokunuşun tıklaması yeni açılan pencerenin arka planına düşüp onu hemen kapatıyor.
+   */
+  const tapped = useRef<string | null>(null)
+
+  // Dokunmatikte basılı tutma ile başlayan sürükleme sırasında sayfa kaymasın (dinleyici pasif olmamalı)
+  useEffect(() => {
+    const el = scrollRef.current
+    if (!el) return
+    const block = (e: TouchEvent) => { if (dragRef.current?.active && e.cancelable) e.preventDefault() }
+    el.addEventListener('touchmove', block, { passive: false })
+    return () => el.removeEventListener('touchmove', block)
+  }, [])
+
+  /**
+   * Dokunmatik: kısa dokunuş → randevuyu aç; parmak kayarsa → hiçbir şey yapma (tarayıcı sayfayı kaydırır);
+   * basılı tutulursa → sürükleme başlar (titreşimle haber verilir).
+   */
+  const armTouch = (e: ReactPointerEvent<HTMLElement>, d: Drag | null, a: Appointment) => {
+    const x0 = e.clientX, y0 = e.clientY, pid = e.pointerId
+    let done = false
+    const finish = () => {
+      done = true
+      clearTimeout(timer)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', finish)
+    }
+    const onMove = (ev: PointerEvent) => { if (ev.pointerId === pid && Math.hypot(ev.clientX - x0, ev.clientY - y0) > TOUCH_SLOP) finish() }
+    const onUp = (ev: PointerEvent) => {
+      if (ev.pointerId !== pid) return
+      finish()
+      tapped.current = a.id
+      // Tarayıcı tıklama göndermezse yine de aç
+      window.setTimeout(() => { if (tapped.current === a.id) { tapped.current = null; onOpen(a) } }, 400)
+    }
+    const timer = window.setTimeout(() => {
+      if (done) return
+      finish()
+      if (!d) return // salt okunur takvimde basılı tutmak bir şey yapmaz
+      navigator.vibrate?.(12)
+      setDrag({ ...d, active: true })
+    }, LONG_PRESS_MS)
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerup', onUp)
+    window.addEventListener('pointercancel', finish)
+  }
 
   const height = (range.end - range.start) * PX
   const hours = useMemo(() => {
@@ -112,7 +166,10 @@ export function TimeGrid({ columns, range, data, nowMin, selectedId, onSlotClick
     if (!el) return
     const firstAppt = Math.min(...data.appts.filter((a) => columns.some((c) => c.date === a.date)).map((a) => a.start), range.end)
     const target = nowMin !== null && nowMin > range.start && nowMin < range.end ? nowMin - 60 : firstAppt - 30
-    el.scrollTop = Math.max(0, (target - range.start) * PX)
+    const offset = Math.max(0, (target - range.start) * PX)
+    if (el.scrollHeight > el.clientHeight + 2) el.scrollTop = offset
+    // Telefonda takvim sayfayla birlikte kayar (iç içe kaydırma yok): sayfa kaydırılır, üstteki sabit şeritler payı bırakılır
+    else if (offset > 0) window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top + offset - 150) })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [columns.map((c) => c.key).join(), range.start])
 
@@ -159,6 +216,7 @@ export function TimeGrid({ columns, range, data, nowMin, selectedId, onSlotClick
       const d = dragRef.current
       setDrag(null)
       if (!d) return
+      if (d.active) lastDragEnd.current = Date.now()
       const a = data.appts.find((x) => x.id === d.id)
       if (!a) return
       if (d.kind === 'move') {
@@ -204,12 +262,12 @@ export function TimeGrid({ columns, range, data, nowMin, selectedId, onSlotClick
                   data-col={c.key}
                   className={cx('tg-col', !c.work && 'off', isDropTarget && 'drop')}
                   onPointerMove={(e) => {
-                    if (readOnly || drag || (e.target as HTMLElement).closest('.ap')) return setHover(null)
+                    if (e.pointerType !== 'mouse' || readOnly || drag || (e.target as HTMLElement).closest('.ap')) return setHover(null)
                     setHover({ colKey: c.key, start: minuteAt(e.clientY, e.currentTarget) })
                   }}
                   onPointerLeave={() => setHover(null)}
                   onClick={(e) => {
-                    if (readOnly || (e.target as HTMLElement).closest('.ap, .blk')) return
+                    if (readOnly || Date.now() - lastDragEnd.current < 400 || (e.target as HTMLElement).closest('.ap, .blk')) return
                     onSlotClick(c, minuteAt(e.clientY, e.currentTarget))
                   }}
                 >
@@ -265,10 +323,14 @@ export function TimeGrid({ columns, range, data, nowMin, selectedId, onSlotClick
                         onPointerDown={(e) => {
                           if (e.button !== 0) return
                           e.stopPropagation()
-                          if (readOnly) return onOpen(a)
                           const rect = e.currentTarget.getBoundingClientRect()
-                          setDrag({ kind: 'move', id: a.id, startX: e.clientX, startY: e.clientY, dx: 0, dy: 0, grabOffset: e.clientY - rect.top, colKey: c.key, start: a.start, active: false })
+                          const d: Drag = { kind: 'move', id: a.id, startX: e.clientX, startY: e.clientY, dx: 0, dy: 0, grabOffset: e.clientY - rect.top, colKey: c.key, start: a.start, active: false }
+                          if (e.pointerType === 'touch') return armTouch(e, readOnly ? null : d, a)
+                          if (readOnly) return onOpen(a)
+                          setDrag(d)
                         }}
+                        onClick={() => { if (tapped.current === a.id) { tapped.current = null; onOpen(a) } }}
+                        onContextMenu={(e) => e.preventDefault()}
                         onKeyDown={(e) => e.key === 'Enter' && onOpen(a)}
                         tabIndex={0}
                         role="button"
@@ -288,7 +350,9 @@ export function TimeGrid({ columns, range, data, nowMin, selectedId, onSlotClick
                             className="ap-resize"
                             onPointerDown={(e) => {
                               e.stopPropagation()
-                              setDrag({ kind: 'resize', id: a.id, startY: e.clientY, end: a.end, active: false })
+                              const d: Drag = { kind: 'resize', id: a.id, startY: e.clientY, end: a.end, active: false }
+                              if (e.pointerType === 'touch') return armTouch(e, d, a)
+                              setDrag(d)
                             }}
                           />
                         )}

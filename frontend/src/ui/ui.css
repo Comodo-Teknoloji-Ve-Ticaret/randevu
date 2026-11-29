@@ -231,3 +231,24 @@ kbd { font: 600 11px var(--font); background: var(--surface-3); border: 1px soli
 .mini-stat.accent span { color: inherit; opacity: 0.8; }
 .chip-n { font-size: 11px; font-weight: 700; background: var(--surface-3); color: var(--muted); border-radius: 999px; padding: 0 6px; }
 .cust-toolbar { display: flex; gap: 12px; align-items: center; padding: 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+
+/* ---------- Telefon uyumu ---------- */
+/* Izgara ve esnek kutu öğeleri, içeriklerinin en geniş hâline göre büyüyüp ekranı taşırmasın (yazıların sağa kaymasının ana nedeni) */
+.card, .page > *, .list-item > div { min-width: 0; }
+.list-item .t-small, .list-item .t-strong { overflow-wrap: anywhere; }
+/* Kaydırmalı şeritlerde gizli içeriğin olduğu kenar soluk görünür (scrollHints.ts → data-more) */
+[data-more='right'] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+[data-more='left'] { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); }
+[data-more='both'] { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+@media (max-width: 768px) {
+  /* iPhone, 16px'ten küçük yazı alanına dokununca sayfayı yakınlaştırıp sağa kaydırıyor */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), select, textarea { font-size: 16px; }
+  .drawer-foot { flex-wrap: wrap; }
+  .drawer-foot > .btn { flex: 1 1 auto; }
+  .drawer, .drawer.wide { max-height: 92dvh; }
+  .modal { max-height: 90dvh; }
+  /* Telefonda gizlenen ikincil tablo sütunları vb. */
+  .m-hide { display: none !important; }
+  .m-only { display: block; }
+}
+.m-only { display: none; }

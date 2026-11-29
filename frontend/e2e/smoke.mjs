@@ -79,10 +79,10 @@ async function tryLogin(email, password) {
   }, email, password)
 }
 
-async function fresh(user, w = 1440, h = 900) {
+async function fresh(user, w = 1440, h = 900, touch = false) {
   if (page) await page.close()
   page = await b.newPage()
-  await page.setViewport({ width: w, height: h })
+  await page.setViewport({ width: w, height: h, isMobile: touch, hasTouch: touch, deviceScaleFactor: touch ? 2 : 1 })
   page.on('pageerror', (e) => errs.push(`[pageerror] ${e.message}`))
   // Sunucu modunda bilinçli redler (403/404/409…) tarayıcı konsoluna "Failed to load resource" olarak düşer; hata sayılmaz.
   page.on('console', (m) => m.type() === 'error' && !(API && /Failed to load resource: the server responded with a status of 4\d\d/.test(m.text())) && errs.push(`[console] ${m.text()}`))
@@ -952,14 +952,105 @@ const suites = {
     })
   },
   async mobile() {
-    await fresh('u_t_lara_rec', 390, 844)
-    for (const p of ['/takvim', '/musteriler', '/kasa', '/daha', '/stok', '/mesajlar']) {
-      await step(`Mobil: ${p} yatay taşma yok`, async () => {
-        await go(p)
-        const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
-        if (over > 2) throw new Error(`yatay taşma ${over}px`)
-      })
+    // Telefonda: sayfa yana kaymaz, hiçbir öğe ekran dışına taşmaz (kaydırmalı şeritler hariç), yazı alanları ≥16px (iPhone yakınlaştırmasın)
+    const audit = () => page.evaluate(() => {
+      const vw = document.documentElement.clientWidth
+      const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' }
+      const inScroller = (e) => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (/(auto|scroll|hidden|clip)/.test(getComputedStyle(a).overflowX)) return true; return false }
+      const name = (e) => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : '')
+      const out = [...document.querySelectorAll('body *')].filter((e) => vis(e) && !inScroller(e) && (e.getBoundingClientRect().right > vw + 1 || e.getBoundingClientRect().left < -1)).map(name)
+      const small = [...document.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), select, textarea')].filter((e) => vis(e) && parseFloat(getComputedStyle(e).fontSize) < 16).map(name)
+      const problems = []
+      if (document.documentElement.scrollWidth - vw > 1) problems.push(`sayfa ${document.documentElement.scrollWidth - vw}px yana kayıyor`)
+      if (out.length) problems.push('ekran dışına taşan: ' + [...new Set(out)].slice(0, 4).join(', '))
+      if (small.length) problems.push('16px altı yazı alanı (iPhone yakınlaştırır): ' + [...new Set(small)].slice(0, 3).join(', '))
+      return problems
+    })
+    const check = async () => { const pr = await audit(); if (pr.length) throw new Error(pr.join(' · ')) }
+    const openText = async (sel, text) => { const ok = await page.evaluate((sel, text) => { const el = [...document.querySelectorAll(sel)].find((e) => e.textContent.includes(text)); el?.click(); return !!el }, sel, text); if (!ok) throw new Error('bulunamadı: ' + text); await sleep(400) }
+    for (const [user, w] of [['u_t_lara_owner', 360], ['u_t_lara_rec', 390]]) {
+      await fresh(user, w, 780, true)
+      for (const p of ['/takvim', '/musteriler', '/kasa', '/hizmetler', '/personel', '/stok', '/paketler', '/mesajlar', '/raporlar', '/ayarlar', '/daha']) {
+        await step(`Mobil ${w}px (${user === 'u_t_lara_owner' ? 'sahip' : 'resepsiyon'}): ${p}`, async () => { await go(p); if (page.url().includes(p)) await check() })
+      }
     }
+    await fresh('u_t_lara_owner', 360, 780, true)
+    await step('Mobil 360px: müşteri kartı (alt düğmeler sığar)', async () => { await go('/musteriler'); await page.evaluate(() => document.querySelector('tbody tr, .list-item')?.click()); await sleep(400); await check() })
+    for (const t of ['Gün sonu', 'Giderler', 'Veresiye']) await step(`Mobil 360px: kasa → ${t}`, async () => { await go('/kasa'); await openText('.tabs button', t); await check() })
+    await step('Mobil 360px: kasa → yeni adisyon', async () => { await go('/kasa'); await openText('button', 'Yeni adisyon'); await check() })
+    for (const t of ['Şubeler', 'POS', 'Kullanıcılar', 'Online', 'Görünüm']) await step(`Mobil 360px: ayarlar → ${t}`, async () => { await go('/ayarlar'); await openText('.set-nav button', t); await check() })
+    await step('Mobil 360px: ayarlar → randevu bağlantısı alanı okunur genişlikte', async () => {
+      await go('/ayarlar')
+      const wdt = await page.evaluate(() => [...document.querySelectorAll('.field')].find((f) => f.textContent.includes('Online randevu bağlantısı'))?.querySelector('input')?.getBoundingClientRect().width ?? 0)
+      if (wdt < 150) throw new Error(`bağlantı adı alanı ${Math.round(wdt)}px`)
+    })
+    await step('Mobil 360px: sığmayan sekme şeridi kaydırılabilir olduğunu gösterir', async () => {
+      await go('/kasa')
+      const more = await page.evaluate(() => document.querySelector('.tabs')?.dataset.more)
+      if (more !== 'right') throw new Error('sağda devamı var işareti yok: ' + more)
+      await openText('.tabs button', 'Veresiye')
+      const r = await page.evaluate(() => { const t = document.querySelector('.tabs'), b = t.querySelector('button.on'); const tr = t.getBoundingClientRect(), br = b.getBoundingClientRect(); return br.right <= tr.right + 1 && br.left >= tr.left - 1 })
+      if (!r) throw new Error('seçilen sekme görünür alana kaymadı')
+    })
+    const tableFits = async () => { const h = await page.evaluate(() => [...document.querySelectorAll('.table-wrap')].map((t) => t.scrollWidth - t.clientWidth)); const bad = h.filter((x) => x > 4); if (bad.length) throw new Error(`tablo yana kaydırma istiyor: +${bad.join('px, +')}px`) }
+    await step('Mobil 360px: personel tablosu sığar', async () => { await go('/personel'); await tableFits() })
+    await step('Mobil 360px: rapor tabloları sığar', async () => { await go('/raporlar'); await tableFits() })
+    await step('Mobil 360px: gider tablosu sığar', async () => { await go('/kasa'); await openText('.tabs button', 'Giderler'); await tableFits() })
+    await fresh('u_platform', 360, 780, true)
+    await step('Mobil 360px: İşletmeler (platform)', async () => { await go('/platform'); await check() })
+    await step('Mobil 360px: İşletmeler tablosu kart olarak sığar', async () => { await go('/platform'); await tableFits() })
+  },
+  async mobileCalendar() {
+    // Telefonda takvim sayfayla birlikte kayar (iç içe kaydırma yok); randevunun üstünden de kaydırılır, taşımak için basılı tutulur
+    await fresh('u_t_lara_owner', 390, 780, true)
+    // Randevusu olan ilk güne ilerle (bugün pazar olabilir)
+    const toBusyDay = async () => { for (let i = 0; i < 7 && !(await page.$('.tg-col .ap')); i++) { await page.click('[aria-label="Sonraki"]'); await sleep(300) } }
+    const centerAppt = async () => { await toBusyDay(); return page.evaluate(() => {
+      const a = [...document.querySelectorAll('.tg-col .ap')].filter((x) => x.getBoundingClientRect().height > 60).at(-1)
+      if (!a) return null
+      a.scrollIntoView({ block: 'center' })
+      const r = a.getBoundingClientRect()
+      return { x: r.left + r.width / 2, y: r.top + Math.min(30, r.height / 2), label: a.getAttribute('aria-label') }
+    }) }
+    await step('Takvim (telefon): tek kaydırma — takvim sayfayla kayar, personel seçici üstte kalır', async () => {
+      await go('/takvim'); await sleep(400)
+      const r = await page.evaluate(() => { const g = document.querySelector('.tg-scroll'); g.scrollTop = 200; const inner = g.scrollTop; g.scrollTop = 0; return { inner, doc: document.documentElement.scrollHeight - innerHeight } })
+      if (r.inner > 0) throw new Error('takvimin kendi kaydırması var — iç içe kaydırma')
+      if (r.doc < 300) throw new Error('sayfa kaydırılamıyor')
+      await page.evaluate(() => scrollTo(0, 99999)); await sleep(200)
+      const top = await page.evaluate(() => document.querySelector('.staff-strip').getBoundingClientRect().top)
+      if (top < 40 || top > 140) throw new Error(`personel seçici kaydırınca görünmüyor (top ${Math.round(top)})`)
+    })
+    await step('Takvim (telefon): randevunun üstünden parmakla kaydırılır, randevu taşınmaz', async () => {
+      const a = await centerAppt(); if (!a) throw new Error('randevu yok'); await sleep(200)
+      const before = await page.evaluate(() => scrollY)
+      const t = await page.touchscreen.touchStart(a.x, a.y)
+      for (let i = 1; i <= 10; i++) { await t.move(a.x, a.y + i * 18); await sleep(16) } // parmak aşağı → sayfa yukarı kayar
+      await t.end(); await sleep(500)
+      const after = await page.evaluate(() => scrollY)
+      if (Math.abs(after - before) < 60) throw new Error(`kaymadı (${before} → ${after})`)
+      if (!(await page.evaluate((l) => !!document.querySelector(`.ap[aria-label="${l}"]`), a.label))) throw new Error('randevu yerinden oynadı')
+      if (await page.$('.drawer')) throw new Error('kaydırırken randevu açıldı')
+    })
+    await step('Takvim (telefon): kısa dokunuş randevuyu açar', async () => {
+      const a = await centerAppt(); if (!a) throw new Error('randevu yok'); await sleep(200)
+      await page.touchscreen.tap(a.x, a.y); await sleep(500)
+      if (!(await page.$('.drawer'))) throw new Error('randevu detayı açılmadı')
+      await page.keyboard.press('Escape'); await sleep(300)
+    })
+    await step('Takvim (telefon): basılı tutup sürükleyince randevu taşınır, sayfa kaymaz', async () => {
+      await go('/takvim'); await sleep(300)
+      const a = await centerAppt(); if (!a) throw new Error('randevu yok'); await sleep(200)
+      const before = await page.evaluate(() => scrollY)
+      const t = await page.touchscreen.touchStart(a.x, a.y)
+      await sleep(650)
+      for (let i = 1; i <= 8; i++) { await t.move(a.x, a.y + i * 12); await sleep(20) }
+      await t.end(); await sleep(600)
+      await page.evaluate(() => [...document.querySelectorAll('.modal button')].find((b) => /^Taşı$/.test(b.textContent.trim()))?.click()); await sleep(400)
+      if (await page.evaluate((l) => !!document.querySelector(`.ap[aria-label="${l}"]`), a.label)) throw new Error('randevu taşınmadı')
+      if (Math.abs((await page.evaluate(() => scrollY)) - before) > 30) throw new Error('sürüklerken sayfa da kaydı')
+      await expectText('Taşındı')
+    })
   },
 }
 

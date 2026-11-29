@@ -90,7 +90,7 @@ function SalonSection() {
         </div>
       </Field>
       <Field label="Online randevu bağlantısı" hint="Instagram profilinize, Google İşletme sayfanıza veya WhatsApp'a ekleyin.">
-        <div className="row">
+        <div className="row set-link-row">
           <Input value={slug} onChange={(e) => setSlug(e.target.value)} />
           <Button icon={Copy} onClick={() => { navigator.clipboard?.writeText(bookingUrl(tenant.slug)); toast('Bağlantı kopyalandı') }}>Kopyala</Button>
           <Button icon={ExternalLink} onClick={() => window.open(bookingUrl(tenant.slug), '_blank')}>Aç</Button>

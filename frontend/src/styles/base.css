@@ -10,6 +10,9 @@ body,
   height: 100%;
 }
 
+/* Telefonu yan çevirince Safari yazıları kendiliğinden büyütmesin */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
 body {
   margin: 0;
   background: var(--bg);
