@@ -39,3 +39,7 @@ Telefon ekranları (`assets/shots/tel-*.webp`) tek komutla yeniden alınır:
 Fiyatlar `site.config.json`'da: `priceMonthly` ve `priceYearly` (365 gün). Yıllığın aylık ortalaması, 12 aylık
 karşılığı ve kazanç derlemede hesaplanır; yıllık, 12 aylık ödemeden pahalıysa derleme hata verir.
 Animasyonlar (`.reveal`) yalnız JS açıksa ve "hareketi azalt" seçili değilse çalışır.
+
+Sektör kartlarındaki fotoğraflar (`assets/sektor/*.webp`, 420×560) CC0 lisanslıdır (ticari kullanım serbest, atıf gerekmez),
+Openverse üzerinden StockSnap ve rawpixel kaynaklarından alındı: kuaför "Hairdresser Cut", berber "Barber Razor",
+güzellik "Makeup Brush", tırnak "Pink Nail", cilt "Woman Skin", klinik "Chair Dentist" (StockSnap), spa "Free back massage spa image" (rawpixel).
