@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   {{gtmHead}}
   <title>{{name}} · Salonlar için randevu, kasa ve müşteri yönetimi</title>
-  <meta name="description" content="{{name}}: kuaför, berber ve güzellik salonları için online randevu, WhatsApp hatırlatma, kasa, prim, stok ve raporlar tek ekranda. Aylık ₺{{priceMonthly}}, tüm özellikler dahil." />
+  <meta name="description" content="{{name}}: kuaför, berber ve güzellik salonları için online randevu, WhatsApp hatırlatma, kasa, prim, stok ve raporlar tek ekranda. Aylık ₺{{priceMonthly}} ya da yıllık ₺{{priceYearly}}, tüm özellikler dahil." />
   <meta name="theme-color" content="#6c5ce7" />
   <link rel="icon" href="assets/brand/favicon-64.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
@@ -13,10 +13,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:title" content="{{name}} · Salonunuz tek ekranda" />
-  <meta property="og:description" content="Online randevu, hatırlatma, kasa, prim, stok ve raporlar. Aylık ₺{{priceMonthly}}, tüm özellikler dahil." />
+  <meta property="og:description" content="Online randevu, hatırlatma, kasa, prim, stok ve raporlar. Aylık ₺{{priceMonthly}} ya da yıllık ₺{{priceYearly}}, tüm özellikler dahil." />
   <meta property="og:image" content="https://{{domainUrl}}/assets/shots/takvim.webp" />
   <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/site.css" />
+  <script>document.documentElement.className += ' js'</script>
   <script>/* eski uygulama linkleri (#/giris, #/r/salon…) panele */ if (/^#\/./.test(location.hash)) location.replace("panel/" + location.hash)</script>
 </head>
 <body>
@@ -36,6 +37,7 @@
       <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.8"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.4a3.8 3.8 0 0 1 0 7.2M18.5 14.3a6.5 6.5 0 0 1 3 5.7"/></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></symbol>
       <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 20.5h1.5M20.5 14v1.5"/></symbol>
+      <symbol id="i-status" viewBox="0 0 66 14"><g fill="currentColor" stroke="none"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6.5" width="3" height="6.5" rx="1"/><rect x="10" y="4" width="3" height="9" rx="1"/><rect x="15" y="1.5" width="3" height="11.5" rx="1"/><path d="M29 3.2c2.6 0 5 1 6.8 2.7l1.3-1.4A11.3 11.3 0 0 0 29 1.3c-3.1 0-6 1.2-8.1 3.2l1.3 1.4A9.4 9.4 0 0 1 29 3.2Zm0 3.8c1.6 0 3 .6 4.1 1.6l1.3-1.4A7.6 7.6 0 0 0 29 5.1c-2 0-3.9.8-5.4 2.1L25 8.6A5.7 5.7 0 0 1 29 7Zm0 3.7c.6 0 1.1.2 1.5.6L29 12.9l-1.5-1.6c.4-.4.9-.6 1.5-.6Z"/><rect x="42.5" y="1.5" width="20" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/><rect x="44.3" y="3.3" width="14.5" height="7.4" rx="1.8"/><path d="M64 5.3v3.4c.8-.3 1.3-1 1.3-1.7s-.5-1.4-1.3-1.7Z" opacity=".45"/></g></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
       <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -75,7 +77,7 @@
           <ul class="hero-points">
             <li><svg class="ic"><use href="#i-check"/></svg>Kurulum yok, tarayıcıdan açılır</li>
             <li><svg class="ic"><use href="#i-check"/></svg>Bilgisayar, tablet ve telefonda</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Aylık ₺{{priceMonthly}}, her şey dahil</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Aylık ₺{{priceMonthly}} · yıllık ₺{{priceYearly}}, her şey dahil</li>
           </ul>
         </div>
         <div class="hero-visual">
@@ -83,9 +85,7 @@
             <div class="frame-bar"><i></i><i></i><i></i></div>
             <img src="assets/shots/takvim.webp" width="1440" height="900" alt="Personel sütunlarıyla günlük randevu takvimi; üstte günün randevu sayısı, beklenen ciro ve doluluk" />
           </figure>
-          <figure class="frame frame-phone">
-            <img src="assets/shots/randevu-mobil-2.webp" width="390" height="844" alt="Müşterinin telefonda gördüğü online randevu sayfası: hizmet seçimi" />
-          </figure>
+          <figure class="phone hero-phone reveal" style="--sb:#6b5ce5;--sbt:#fff;--fx:-70px;--fy:30px;--d:.35s"><div class="phone-body"><div class="phone-bar"><span>9:41</span><i></i><svg class="sb"><use href="#i-status"/></svg></div><img src="assets/shots/randevu-mobil-2.webp" width="390" height="844" alt="Müşterinin telefonda gördüğü online randevu sayfası: hizmet seçimi" /></div></figure>
         </div>
       </div>
     </section>
@@ -150,6 +150,45 @@
       </div>
     </section>
 
+    <!-- CEPTE -->
+    <section class="sec sec-pocket" id="telefon">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Telefonda</p>
+          <h2>Salonunuz cebinizde</h2>
+          <p class="sub">Uygulama indirmeden, telefonun tarayıcısından. Takvim, müşteri kartı, mesajlar ve raporlar parmağınızın ucunda.</p>
+        </div>
+        <div class="phone-row" data-reveal-group>
+          <div class="phone-item main reveal" style="--i:0">
+            <figure class="phone"><div class="phone-body"><div class="phone-bar"><span>9:41</span><i></i><svg class="sb"><use href="#i-status"/></svg></div><img src="assets/shots/tel-takvim.webp" width="390" height="844" loading="lazy" alt="Telefonda günlük takvim: üstte personel seçimi, saat saat randevular" /></div></figure>
+            <h3>Günün randevuları</h3>
+            <p>Personeli seçin, gününü görün; boş saate dokunup randevu verin.</p>
+          </div>
+          <div class="phone-item reveal" style="--i:1">
+            <figure style="--sb:#acadb6" class="phone"><div class="phone-body"><div class="phone-bar"><span>9:41</span><i></i><svg class="sb"><use href="#i-status"/></svg></div><img src="assets/shots/tel-randevu.webp" width="390" height="844" loading="lazy" alt="Telefonda randevu detayı: tarih, saat, hizmet, tutar ve hızlı işlemler" /></div></figure>
+            <h3>Tek dokunuşla randevu</h3>
+            <p>Müşteri geldi mi, hatırlatma gitti mi; hepsi randevunun içinde.</p>
+          </div>
+          <div class="phone-item reveal" style="--i:2">
+            <figure style="--sb:#acadb6" class="phone"><div class="phone-body"><div class="phone-bar"><span>9:41</span><i></i><svg class="sb"><use href="#i-status"/></svg></div><img src="assets/shots/tel-musteri.webp" width="390" height="844" loading="lazy" alt="Telefonda müşteri kartı: boya kartında renk formülleri" /></div></figure>
+            <h3>Boya formülü kartta</h3>
+            <p>Geçen sefer hangi boya, kaç gram? Müşteri kartında, beğenilen en üstte.</p>
+          </div>
+          <div class="phone-item reveal" style="--i:3">
+            <figure class="phone"><div class="phone-body"><div class="phone-bar"><span>9:41</span><i></i><svg class="sb"><use href="#i-status"/></svg></div><img src="assets/shots/tel-mesajlar.webp" width="390" height="844" loading="lazy" alt="Telefonda mesajlar: yarın hatırlatılacak randevular ve WhatsApp düğmeleri" /></div></figure>
+            <h3>Hatırlatmalar hazır</h3>
+            <p>Yarınki randevuların WhatsApp hatırlatması tek ekranda, sırayla.</p>
+          </div>
+          <div class="phone-item reveal" style="--i:4">
+            <figure class="phone"><div class="phone-body"><div class="phone-bar"><span>9:41</span><i></i><svg class="sb"><use href="#i-status"/></svg></div><img src="assets/shots/tel-raporlar.webp" width="390" height="844" loading="lazy" alt="Telefonda raporlar: ciro, doluluk ve günlük ciro grafiği" /></div></figure>
+            <h3>Ciro cebinizde</h3>
+            <p>Ciro, doluluk ve gelmeme oranı; salonda değilken bile.</p>
+          </div>
+        </div>
+        <p class="phone-hint muted">Kaydırarak diğer ekranlara bakın</p>
+      </div>
+    </section>
+
     <!-- ONLINE RANDEVU -->
     <section class="sec sec-alt" id="online-randevu">
       <div class="wrap split">
@@ -164,8 +203,8 @@
           </ol>
         </div>
         <div class="split-visual phones">
-          <figure class="frame frame-phone"><img src="assets/shots/randevu-mobil-2.webp" width="390" height="844" loading="lazy" alt="Online randevu: hizmet seçimi" /></figure>
-          <figure class="frame frame-phone"><img src="assets/shots/randevu-saat.webp" width="390" height="844" loading="lazy" alt="Online randevu: yalnızca boş saatler gösterilir" /></figure>
+          <figure class="phone reveal" style="--sb:#6b5ce5;--sbt:#fff;--fx:0px;--fy:70px;--d:0s"><div class="phone-body"><div class="phone-bar"><span>9:41</span><i></i><svg class="sb"><use href="#i-status"/></svg></div><img src="assets/shots/randevu-mobil-2.webp" width="390" height="844" loading="lazy" alt="Online randevu: hizmet seçimi" /></div></figure>
+          <figure class="phone reveal" style="--sb:#6b5ce5;--sbt:#fff;--fx:0px;--fy:70px;--d:.15s"><div class="phone-body"><div class="phone-bar"><span>9:41</span><i></i><svg class="sb"><use href="#i-status"/></svg></div><img src="assets/shots/randevu-saat.webp" width="390" height="844" loading="lazy" alt="Online randevu: yalnızca boş saatler gösterilir" /></div></figure>
         </div>
       </div>
     </section>
@@ -216,15 +255,28 @@
       <div class="wrap">
         <div class="sec-head">
           <p class="eyebrow">Fiyat</p>
-          <h2>Tek paket, sürpriz yok</h2>
-          <p class="sub">“Bu özellik üst pakette” derdi yok. Tüm özellikler her salonda açık.</p>
+          <h2>Aylık ya da yıllık, sürpriz yok</h2>
+          <p class="sub">İki seçenekte de tüm özellikler açık; “bu özellik üst pakette” derdi yok.</p>
         </div>
-        <div class="price">
-          <div class="price-top">
-            <h3>Tam Paket</h3>
+        <div class="plans">
+          <article class="plan reveal" style="--i:0">
+            <h3>Aylık</h3>
             <p class="amount"><span class="cur">₺</span>{{priceMonthly}}<span class="per">/ay</span></p>
-            <p class="muted">{{priceNote}}</p>
-          </div>
+            <p class="plan-note">{{priceNote}}</p>
+            <a class="btn btn-ghost btn-lg btn-block" href="{{waMonthly}}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Aylık paketi sorun</a>
+          </article>
+          <article class="plan plan-best reveal" style="--i:1">
+            <span class="plan-badge">En avantajlı · %{{yearlySavingPct}} indirim</span>
+            <h3>Yıllık</h3>
+            <p class="amount"><span class="cur">₺</span>{{priceYearly}}<span class="per">/yıl</span></p>
+            <p class="plan-eq">Aylık ortalama <b>₺{{yearlyPerMonth}}</b></p>
+            <p class="plan-was">12 ay aylık ödemede <s>₺{{yearlyFull}}</s> · <b>₺{{yearlySaving}} kazanç</b></p>
+            <p class="plan-note">{{priceYearlyNote}}</p>
+            <a class="btn btn-wa btn-lg btn-block" href="{{waYearly}}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Yıllık paketi sorun</a>
+          </article>
+        </div>
+        <div class="price-all reveal" style="--i:2">
+          <h3>İki pakette de her şey dahil</h3>
           <ul class="price-list">
             <li><svg class="ic"><use href="#i-check"/></svg>Randevu takvimi ve online randevu sayfası</li>
             <li><svg class="ic"><use href="#i-check"/></svg>Kısa link ve yazdırılabilir QR afiş</li>
@@ -236,7 +288,6 @@
             <li><svg class="ic"><use href="#i-check"/></svg>Birden çok şube ve kişiye özel yetkiler</li>
             <li><svg class="ic"><use href="#i-check"/></svg>Kurulumda yardım ve destek</li>
           </ul>
-          <a class="btn btn-wa btn-lg btn-block" href="{{wa}}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp'tan bilgi alın</a>
           <p class="price-mail">E-posta: <a href="{{mailHref}}">{{email}}</a></p>
         </div>
       </div>
@@ -270,7 +321,8 @@
           <details><summary>Çalışanlarım her şeyi görebilir mi?</summary><p>Hayır, siz ne izin verirseniz onu görürler. Her kullanıcı için takvim, kasa, stok, raporlar gibi yetkileri tek tek açıp kapatabilirsiniz. Kullanıcı ve yetki yönetimi yalnızca salon sahibindedir.</p></details>
           <details><summary>Birden fazla şubem var, hepsini yönetebilir miyim?</summary><p>Evet. Tüm şubeler tek hesapta durur; her çalışanın hangi şubeye erişeceğini siz seçersiniz, raporlara şube şube ya da toplu bakabilirsiniz.</p></details>
           <details><summary>Müşterilerime izinsiz mesaj gider mi?</summary><p>Hayır. Randevu hatırlatması hizmetin parçasıdır; doğum günü ve kampanya mesajları ise yalnızca ticari ileti onayı veren müşterilere gönderilir. Online randevu sayfasında aydınlatma metni ve ayrı bir onay kutusu bulunur.</p></details>
-          <details><summary>Fiyata neler dahil?</summary><p>Bu sayfadaki tüm özellikler aylık ₺{{priceMonthly}} Tam Paket'e dahildir; özellik kilidi ya da üst paket yoktur.</p></details>
+          <details><summary>Fiyata neler dahil?</summary><p>Bu sayfadaki tüm özellikler hem aylık (₺{{priceMonthly}}/ay) hem yıllık (₺{{priceYearly}}/yıl) pakete dahildir; özellik kilidi ya da üst paket yoktur.</p></details>
+          <details><summary>Yıllık paketin farkı ne?</summary><p>Özellikler aynıdır; yalnızca ödeme şekli değişir. Yıllık pakette 365 günlük lisans için yılda bir kez ₺{{priceYearly}} ödersiniz. Bu, aylık ortalama ₺{{yearlyPerMonth}} demektir; 12 ay aylık ödemeye (₺{{yearlyFull}}) göre ₺{{yearlySaving}} daha az ödersiniz.</p></details>
           <details><summary>Nasıl başlarım?</summary><p>WhatsApp'tan yazmanız ya da <a href="{{mailHref}}">{{email}}</a> adresine e-posta göndermeniz yeterli. Salonunuzu birlikte kuruyor, ilk günden kullanmaya başlamanızı sağlıyoruz.</p></details>
         </div>
       </div>
@@ -298,6 +350,21 @@
   <a class="wa-float" href="{{wa}}" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın"><svg class="ic"><use href="#i-wa"/></svg></a>
 
   <script>
+    // Kayarak gelme: öğe ekrana girince .in eklenir (bir kez). Gruptakiler (ör. yana kaydırılan telefon şeridi)
+    // grup ekrana girince birlikte, sırayla gelir. Gözlemci yoksa hepsi hemen görünür.
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      var show = function (t) { (t.hasAttribute('data-reveal-group') ? t.querySelectorAll('.reveal') : [t]).forEach(function (e) { e.classList.add('in'); }); };
+      if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
+      }, { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
+      var seen = [];
+      els.forEach(function (e) {
+        var g = e.closest('[data-reveal-group]') || e;
+        if (seen.indexOf(g) < 0) { seen.push(g); io.observe(g); }
+      });
+    })();
     // Ekran sekmeleri (JS kapalıysa ilk görüntü kalır)
     (function () {
       var tabs = document.querySelectorAll('.tabs [role=tab]');

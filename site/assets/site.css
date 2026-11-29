@@ -78,20 +78,28 @@ p { margin: 0; }
 .hero-points li { display: inline-flex; align-items: center; gap: 7px; }
 .hero-points .ic { color: var(--wa); width: 18px; height: 18px; stroke-width: 2.6; }
 .hero-visual { position: relative; padding-bottom: 30px; }
-.hero-visual .frame-phone { position: absolute; right: -6px; bottom: 0; width: 30%; max-width: 190px; }
+.hero-visual .hero-phone { position: absolute; right: -6px; bottom: 0; width: 30%; max-width: 190px; }
 @media (min-width: 1000px) {
   .hero { padding: 72px 0 88px; }
   .hero-in { grid-template-columns: 1fr 1.08fr; gap: 56px; }
   .hero-visual { margin-right: -60px; }
-  .hero-visual .frame-phone { left: -48px; right: auto; bottom: -24px; width: 31%; }
+  .hero-visual .hero-phone { left: -48px; right: auto; bottom: -24px; width: 31%; }
 }
 
 /* Çerçeveler */
 .frame { margin: 0; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow-lg); overflow: hidden; border: 1px solid rgba(20, 20, 50, .08); }
 .frame-bar { display: flex; gap: 6px; padding: 10px 14px; background: #f3f3f7; border-bottom: 1px solid var(--line); }
 .frame-bar i { width: 10px; height: 10px; border-radius: 50%; background: #dcdce6; }
-.frame-phone { border-radius: 28px; border: 6px solid #17171c; box-shadow: var(--shadow-lg); }
-.frame-phone img { border-radius: 21px; }
+/* Telefon çerçevesi: kasa, durum çubuğu (saat · çentik · sinyal/pil), ekran. Ölçüler telefon genişliğine göre (cqw). */
+/* figure ölçü kabıdır (container); çerçeve iç kutudadır, böylece cqw telefonun kendi genişliğine göre çalışır */
+.phone { margin: 0; position: relative; container-type: inline-size; }
+.phone-body { background: #0f0f14; border-radius: 15cqw; padding: 2.6cqw;
+  box-shadow: 0 0 0 1px #2d2d38, inset 0 0 0 1px #34343f, 0 40px 80px -34px rgba(40, 30, 110, .5), 0 16px 34px -20px rgba(0, 0, 0, .4); }
+.phone-bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 8.4cqw; padding: 0 6cqw 0 8cqw;
+  background: var(--sb, #f7f6f9); color: var(--sbt, #111); border-radius: 12.6cqw 12.6cqw 0 0; font-size: 3.7cqw; font-weight: 700; letter-spacing: -.01em; }
+.phone-bar i { position: absolute; left: 50%; top: 1.6cqw; width: 28cqw; height: 5.6cqw; border-radius: 4cqw; background: #0f0f14; transform: translateX(-50%); }
+.phone-bar .sb { width: 15cqw; height: 3.2cqw; }
+.phone img { display: block; width: 100%; height: auto; border-radius: 0 0 12.6cqw 12.6cqw; }
 
 /* Bölümler */
 .sec { padding: 72px 0; }
@@ -137,8 +145,8 @@ p { margin: 0; }
 .steps b { color: var(--text); }
 .steps code { font-family: inherit; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); padding: 1px 7px; border-radius: 6px; white-space: nowrap; }
 .phones { display: flex; justify-content: center; gap: 18px; }
-.phones .frame-phone { width: min(44%, 250px); }
-.phones .frame-phone:nth-child(2) { margin-top: 48px; }
+.phones .phone { width: min(44%, 250px); }
+.phones .phone:nth-child(2) { margin-top: 48px; }
 
 /* Ekran sekmeleri */
 .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px; margin: 0 auto 26px; max-width: max-content; max-width: 100%; justify-content: flex-start; scrollbar-width: none; }
@@ -158,17 +166,30 @@ p { margin: 0; }
 .role h3 { font-size: 18px; margin-bottom: 8px; }
 .role p { color: var(--muted); font-size: 15px; }
 
-/* Fiyat */
-.price { max-width: 520px; margin: 0 auto; background: #fff; border-radius: 26px; border: 2px solid var(--accent); box-shadow: 0 30px 70px -30px rgba(108, 92, 231, .45); padding: 32px 24px; }
-@media (min-width: 600px) { .price { padding: 40px; } }
-.price-top { text-align: center; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
-.price-top h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
-.amount { font-size: 64px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin: 10px 0 4px; }
+/* Fiyat: aylık ve yıllık kart + ortak özellik listesi */
+.plans { display: grid; gap: 18px; max-width: 860px; margin: 0 auto; align-items: stretch; }
+@media (min-width: 760px) { .plans { grid-template-columns: 1fr 1fr; gap: 24px; } }
+@media (max-width: 759px) { .plan-best { order: -1; margin-top: 12px; } } /* telefonda öne çıkan paket önce */
+.plan { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 34px 24px 26px; box-shadow: var(--shadow); }
+.plan h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.plan .btn { margin-top: auto; }
+.plan-best { border: 2px solid var(--accent); box-shadow: 0 30px 70px -30px rgba(108, 92, 231, .55); background: linear-gradient(180deg, #faf9ff 0%, #fff 55%); }
+.plan-best h3 { color: var(--accent); }
+.plan-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: linear-gradient(100deg, var(--accent) 0%, #a855f7 100%); color: #fff; font-weight: 800; font-size: 13px; padding: 6px 14px; border-radius: 999px; box-shadow: 0 10px 22px -10px rgba(108, 92, 231, .8); }
+.amount { font-size: 60px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin: 10px 0 2px; }
 .amount .cur { font-size: .55em; vertical-align: .55em; margin-right: 2px; }
 .amount .per { font-size: 19px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
-.price-list { list-style: none; padding: 0; margin: 26px 0 30px; display: grid; gap: 12px; }
+.plan-eq { font-size: 16.5px; color: var(--text); }
+.plan-eq b { color: var(--accent-dark); }
+.plan-was { font-size: 14.5px; color: var(--muted); margin-top: 4px; }
+.plan-was b { color: var(--wa-dark); }
+.plan-note { color: var(--muted); font-size: 14.5px; margin: 8px 0 24px; }
+.price-all { max-width: 860px; margin: 24px auto 0; background: var(--bg-alt); border-radius: 22px; padding: 28px 24px; }
+.price-all h3 { text-align: center; font-size: 18px; margin-bottom: 18px; }
+.price-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+@media (min-width: 760px) { .price-all { padding: 32px 40px; } .price-list { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
 .price-list li { display: flex; gap: 11px; align-items: flex-start; font-size: 15.5px; }
-.price-list .ic { color: var(--wa); stroke-width: 2.6; margin-top: 3px; width: 18px; height: 18px; }
+.price-list .ic { color: var(--wa); stroke-width: 2.6; margin-top: 3px; width: 18px; height: 18px; flex: none; }
 
 /* Nasıl başlarım */
 .how { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
@@ -209,3 +230,33 @@ p { margin: 0; }
 @media (min-width: 860px) { .wa-float { display: none; } }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .card { transition: none; } .btn:hover, .card:hover { transform: none; } }
+
+/* Salonunuz cebinizde: telefonda yana kaydırılan şerit, geniş ekranda ortası büyük basamaklı dizilim */
+.sec-pocket { background: radial-gradient(900px 460px at 50% 0%, #f1edff 0%, transparent 70%), var(--bg); overflow: hidden; }
+.phone-row { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 24px 20px 30px; margin: 30px -20px 0; scrollbar-width: none; }
+.phone-row::-webkit-scrollbar { display: none; }
+.phone-item { flex: 0 0 min(66%, 270px); scroll-snap-align: center; text-align: center; --fx: 70px; --fy: 0px; }
+.phone-item h3 { font-size: 17px; margin-top: 20px; }
+.phone-item p { color: var(--muted); font-size: 14.5px; margin-top: 6px; }
+.phone-hint { text-align: center; font-size: 14px; }
+@media (min-width: 1000px) {
+  .phone-row { overflow: visible; justify-content: center; align-items: flex-start; gap: 26px; margin: 56px 0 0; padding: 0; }
+  .phone-item { flex: 0 0 calc((100% - 104px) / 5.4); }
+  .phone-item.main { flex-basis: calc((100% - 104px) / 5.4 * 1.4); }
+  /* sıra: raporlar · müşteri · TAKVİM · randevu · mesajlar */
+  .phone-item:nth-child(1) { order: 3; --fx: 0px; --fy: 90px; --d: 0ms; }
+  .phone-item:nth-child(2) { order: 4; margin-top: 40px; --fx: 90px; --d: 140ms; }
+  .phone-item:nth-child(3) { order: 2; margin-top: 40px; --fx: -90px; --d: 140ms; }
+  .phone-item:nth-child(4) { order: 5; margin-top: 90px; --fx: 120px; --d: 280ms; }
+  .phone-item:nth-child(5) { order: 1; margin-top: 90px; --fx: -120px; --d: 280ms; }
+  .phone-hint { display: none; }
+}
+.phone-item .phone { transition: transform .35s cubic-bezier(.2, .75, .2, 1), box-shadow .35s; }
+@media (hover: hover) { .phone-item:hover .phone { transform: translateY(-8px); } }
+
+/* Kayarak gelme: yalnız JS açıksa ve hareket azaltma istenmediyse (yoksa içerik hep görünür) */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { opacity: 0; transform: translate3d(var(--fx, 0px), var(--fy, 44px), 0);
+    transition: opacity .8s ease, transform 1s cubic-bezier(.16, .8, .24, 1); transition-delay: var(--d, calc(var(--i, 0) * 120ms)); }
+  .js .reveal.in { opacity: 1; transform: none; }
+}

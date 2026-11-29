@@ -11,7 +11,23 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const digits = String(cfg.whatsapp).replace(/\D/g, '')
 if (!/^90\d{10}$/.test(digits)) console.warn(`⚠️  WhatsApp numarası eksik ya da hatalı ("${cfg.whatsapp}"). site.config.json'a 90 ile başlayan 12 haneli numarayı yazın, ör. 905321234567.`)
 const message = cfg.whatsappMessage.replaceAll('{name}', cfg.name)
-const wa = `https://wa.me/${digits || '90XXXXXXXXXX'}?text=${encodeURIComponent(message)}`
+const waLink = (text) => `https://wa.me/${digits || '90XXXXXXXXXX'}?text=${encodeURIComponent(text)}`
+const wa = waLink(message)
+
+// Fiyatlar: aylık ve yıllık (365 gün). Yıllığın aylık karşılığı ve kazancı buradan hesaplanır, sayfada elle yazılmaz.
+const tl = (s) => Number(String(s).replace(/\./g, '').replace(',', '.'))
+const fmt = (n) => Math.round(n).toLocaleString('tr-TR')
+const monthly = tl(cfg.priceMonthly), yearly = tl(cfg.priceYearly)
+if (!(monthly > 0) || !(yearly > 0)) throw new Error('site.config.json: priceMonthly ve priceYearly sayı olmalı (ör. "2.000", "15.000").')
+if (yearly >= monthly * 12) throw new Error(`Yıllık fiyat (${cfg.priceYearly}) 12 aylık ödemeden (${fmt(monthly * 12)}) düşük olmalı.`)
+const prices = {
+  yearlyFull: fmt(monthly * 12), // 12 ay aylık ödenirse
+  yearlyPerMonth: fmt(yearly / 12),
+  yearlySaving: fmt(monthly * 12 - yearly),
+  yearlySavingPct: String(Math.floor(((monthly * 12 - yearly) / (monthly * 12)) * 100)),
+}
+const waMonthly = waLink(`Merhaba, ${cfg.name} aylık paket (₺${cfg.priceMonthly}/ay) hakkında bilgi almak istiyorum.`)
+const waYearly = waLink(`Merhaba, ${cfg.name} yıllık paket (₺${cfg.priceYearly}/yıl) hakkında bilgi almak istiyorum.`)
 
 const mailAscii = cfg.email ? cfg.email.replace(/@(.+)$/, (_, d) => '@' + new URL(`https://${d}`).host) : ''
 const mailHref = mailAscii ? `mailto:${mailAscii}?subject=${encodeURIComponent(cfg.name + ' hakkında bilgi')}` : ''
@@ -38,6 +54,11 @@ const values = {
   company: esc(cfg.company),
   priceMonthly: esc(cfg.priceMonthly),
   priceNote: esc(cfg.priceNote),
+  priceYearly: esc(cfg.priceYearly),
+  priceYearlyNote: esc(cfg.priceYearlyNote),
+  ...prices,
+  waMonthly: esc(waMonthly),
+  waYearly: esc(waYearly),
   year: String(new Date().getFullYear()),
   wa: esc(wa),
   contactLine: contact,
