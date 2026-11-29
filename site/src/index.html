@@ -59,7 +59,7 @@
     </defs>
   </svg>
 
-  <header class="top" id="top">
+  <header class="top">
     <div class="wrap top-in">
       <a class="brand" href="#top" aria-label="{{name}} ana sayfa"><img class="brand-logo" src="assets/brand/logo.png" alt="{{name}}" width="520" height="120" /></a>
       <nav class="nav" aria-label="Sayfa bölümleri">
@@ -330,7 +330,7 @@
 
   <script>
     (function () {
-      var top = document.getElementById('top'), btn = top.querySelector('.menu-btn');
+      var top = document.querySelector('.top'), btn = top.querySelector('.menu-btn');
       btn.addEventListener('click', function () { var o = top.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); btn.setAttribute('aria-label', o ? 'Menüyü kapat' : 'Menüyü aç'); });
       top.querySelectorAll('.mnav a').forEach(function (a) { a.addEventListener('click', function () { top.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
     })();
