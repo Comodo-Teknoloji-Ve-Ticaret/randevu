@@ -218,7 +218,7 @@ export function buildSeed(today: string, nowMin = 690): DB {
     const tenant: Tenant = {
       id: T, name: spec.name, slug: spec.slug, logoColor: spec.color, plan: spec.plan, status: 'active',
       onlineBooking: { enabled: true, requireApproval: true, maxDaysAhead: 30, minLeadMinutes: 120 }, createdAt: addDays(today, -200),
-      businessType: spec.businessType, license: { start: addDays(today, spec.license.startOffset), days: spec.license.days },
+      businessType: spec.businessType, license: { start: addDays(today, spec.license.startOffset), days: spec.license.days, ...(spec.license.days >= 365 ? { billing: 'yearly' as const } : {}) },
       invite: { token: `used${T}`, createdAt: addDays(today, -200), usedAt: addDays(today, -199) },
       accounts: spec.accounts.map((a, i) => ({ id: `acc_${T}_${i}`, name: a.name, kind: a.kind, active: true })),
       expenseCategories: ['Malzeme', 'Kira', 'Fatura', 'Maaş / Avans', 'Temizlik', 'Mutfak / İkram', 'Kargo', 'Diğer'],

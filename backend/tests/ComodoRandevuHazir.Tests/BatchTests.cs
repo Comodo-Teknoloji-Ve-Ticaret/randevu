@@ -77,6 +77,10 @@ public class BatchTests(TestApp app) : IClassFixture<TestApp>
         await AssertStatus(HttpStatusCode.OK, Batch(c, [Up("tenants", t)]));
         t["license"] = new JsonObject { ["start"] = Fixture.Today, ["days"] = 3650 };
         await AssertStatus(HttpStatusCode.Forbidden, Batch(c, [Up("tenants", t)]), "Lisans");
+        // Lisans tipi (aylık/yıllık) lisansın parçası: salon sahibi kendini yıllığa çeviremez
+        var t2 = (await Find(c, "tenants", "t_a"))!;
+        t2["license"]!["billing"] = "yearly";
+        await AssertStatus(HttpStatusCode.Forbidden, Batch(c, [Up("tenants", t2)]), "Lisans");
         await AssertStatus(HttpStatusCode.Forbidden, Batch(c, [Up("tenants", new { id = "t_new", name = "Yeni" })]));
     }
 

@@ -43,10 +43,10 @@
 @media (max-width: 768px) {
   .plat-table thead { display: none; }
   .plat-table, .plat-table tbody { display: block; }
-  .plat-table tr { display: grid; grid-template-columns: 1fr auto; gap: 10px 8px; padding: 14px 4px; border-bottom: 1px solid var(--line); align-items: center; }
+  .plat-table tr { display: grid; grid-template-columns: auto 1fr auto; gap: 10px 8px; padding: 14px 4px; border-bottom: 1px solid var(--line); align-items: center; }
   .plat-table td { display: block; padding: 0; border: none; min-width: 0; }
   .plat-table td:nth-child(1), .plat-table td:nth-child(2) { grid-column: 1 / -1; }
-  .plat-table td:nth-child(3), .plat-table td:nth-child(4), .plat-table td:nth-child(5) { display: none; }
+  .plat-table td:nth-child(4), .plat-table td:nth-child(5) { display: none; } /* lisans tipi (3) ve durum (6) alt satırda yan yana */
   .plat-table td:nth-child(7) .row { justify-content: flex-end; }
   .plat-table .t-small { white-space: normal; }
 }

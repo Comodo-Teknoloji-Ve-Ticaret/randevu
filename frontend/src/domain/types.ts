@@ -15,9 +15,13 @@ export interface OnlineBookingSettings {
 
 export type BusinessType = 'kuafor' | 'berber' | 'guzellik' | 'dis' | 'spa' | 'tirnak' | 'diger'
 
+export type Billing = 'monthly' | 'yearly'
+
 export interface License {
   start: string // 'YYYY-MM-DD'
   days: number
+  /** Yalnız yıllık lisansta 'yearly'; yazılmamışsa aylık. Lisansın parçası olduğu için yalnız Comodo değiştirir. */
+  billing?: 'yearly'
 }
 
 export interface Tenant {

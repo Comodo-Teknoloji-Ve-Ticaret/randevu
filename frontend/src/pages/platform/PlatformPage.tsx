@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react'
 import { platformService, slugify } from '../../application/platformService'
 import { BUSINESS_TYPES, businessTypeLabel, licenseStatus, type LicenseStatus } from '../../domain/license'
 import { formatTRY } from '../../domain/money'
-import { licenseFee, PLAN } from '../../domain/plan'
+import { BILLING_LABEL, billingOf, licenseFee, monthlyValue, PLAN, yearlySaving } from '../../domain/plan'
 import { ticketTotals } from '../../domain/ticket'
 import { addDays, formatDate, todayIstanbul } from '../../domain/time'
 import type { BusinessType, Tenant } from '../../domain/types'
@@ -17,7 +17,7 @@ import '../settings/settings.css'
 import { UsersDrawer } from './UsersDrawer'
 import './platform.css'
 
-type LicFilter = 'all' | 'expiring' | 'expired'
+type LicFilter = 'all' | 'expiring' | 'expired' | 'yearly'
 
 export const inviteUrl = (token: string) => inviteLink(token, location, import.meta.env.VITE_PUBLIC_URL)
 
@@ -62,13 +62,16 @@ export default function PlatformPage() {
 
   const filtered = rows
     .filter((r) => type === 'all' || r.t.businessType === type)
-    .filter((r) => lic === 'all' || (lic === 'expiring' ? r.ls.state === 'expiring' : r.ls.state === 'grace' || r.ls.state === 'locked'))
+    .filter((r) => lic === 'all' || (lic === 'yearly' ? billingOf(r.t.license) === 'yearly' : lic === 'expiring' ? r.ls.state === 'expiring' : r.ls.state === 'grace' || r.ls.state === 'locked'))
     .sort((a, b) => a.ls.remaining - b.ls.remaining)
 
   const active = rows.filter((r) => r.t.status === 'active' && r.ls.state !== 'locked')
   const expiring = rows.filter((r) => r.ls.state === 'expiring').length
   const expired = rows.filter((r) => r.ls.state === 'grace' || r.ls.state === 'locked').length
-  const mrr = active.length * PLAN.monthly
+  // Aylık gelir: yıllık lisanslar aylık ortalamayla (₺15.000 / 12) sayılır
+  const mrr = active.reduce((sum, r) => sum + monthlyValue(billingOf(r.t.license)), 0)
+  const yearlyActive = active.filter((r) => billingOf(r.t.license) === 'yearly').length
+  const yearlyAll = rows.filter((r) => billingOf(r.t.license) === 'yearly').length
   const typeCounts = new Map<BusinessType, number>()
   for (const r of rows) typeCounts.set(r.t.businessType, (typeCounts.get(r.t.businessType) ?? 0) + 1)
 
@@ -79,7 +82,8 @@ export default function PlatformPage() {
         <Kpi icon={Building2} label="Aktif işletme" value={`${active.length} / ${rows.length}`} />
         <Kpi icon={AlarmClock} label="7 gün içinde bitecek" value={expiring} tone="var(--warning)" />
         <Kpi icon={ShieldAlert} label="Süresi dolmuş" value={expired} tone="var(--danger)" />
-        <Kpi icon={Wallet} label={`Aylık gelir · ${PLAN.name} ${formatTRY(PLAN.monthly)}`} value={formatTRY(mrr)} tone="var(--success)" />
+        <Kpi icon={Wallet} label={`Aylık gelir · ${active.length - yearlyActive} aylık, ${yearlyActive} yıllık`} value={formatTRY(mrr)} tone="var(--success)" />
+        <Kpi icon={CalendarPlus} label={`Yıllık lisans · ${formatTRY(PLAN.yearly)}/yıl`} value={yearlyActive} tone="var(--accent)" />
       </div>
 
       <div className="plat-filters">
@@ -91,13 +95,13 @@ export default function PlatformPage() {
             </button>
           ))}
         </div>
-        <Segmented value={lic} onChange={setLic} options={[{ value: 'all', label: 'Tüm lisanslar' }, { value: 'expiring', label: `Yaklaşan (${expiring})` }, { value: 'expired', label: `Dolmuş (${expired})` }]} />
+        <Segmented value={lic} onChange={setLic} options={[{ value: 'all', label: 'Tüm lisanslar' }, { value: 'expiring', label: `Yaklaşan (${expiring})` }, { value: 'expired', label: `Dolmuş (${expired})` }, { value: 'yearly', label: `Yıllık (${yearlyAll})` }]} />
       </div>
 
       <div className="card">
         <div className="table-wrap">
           <table className="table plat-table">
-            <thead><tr><th>İşletme</th><th style={{ width: 240 }}>Lisans</th><th>Paket</th><th className="r">30 gün randevu</th><th className="r">30 gün ciro</th><th>Durum</th><th /></tr></thead>
+            <thead><tr><th>İşletme</th><th style={{ width: 240 }}>Lisans</th><th>Lisans tipi</th><th className="r">30 gün randevu</th><th className="r">30 gün ciro</th><th>Durum</th><th /></tr></thead>
             <tbody>
               {filtered.map(({ t, ls, branches, appts, revenue }) => {
                 const bt = BUSINESS_TYPES.find((b) => b.value === t.businessType)
@@ -118,7 +122,7 @@ export default function PlatformPage() {
                       </div>
                     </td>
                     <td><LicenseCell ls={ls} days={t.license.days} /></td>
-                    <td><Badge tone="accent">{PLAN.name}</Badge></td>
+                    <td><Badge tone={billingOf(t.license) === 'yearly' ? 'accent' : 'neutral'}>{BILLING_LABEL[billingOf(t.license)]}</Badge></td>
                     <td className="r num">{appts}</td>
                     <td className="r num t-strong">{formatTRY(Math.round(revenue / 100) * 100)}</td>
                     <td>
@@ -214,24 +218,28 @@ function ExtendModal({ tenantId, onClose }: { tenantId: string; onClose: () => v
   const ls = licenseStatus(t.license, today)
   const [days, setDays] = useState(30)
   const newEnd = ls.remaining < 0 ? addDays(today, days) : addDays(ls.end, days)
+  // 1 yıl yıllık lisanstır (₺15.000); 30/90/180 gün aylık fiyattan
+  const billing = days >= 365 ? 'yearly' : 'monthly'
+  const fee = licenseFee(days, billing)
   return (
     <Modal
       title={`Lisans uzat · ${t.name}`}
       onClose={onClose}
-      footer={<><Button variant="ghost" onClick={onClose}>Vazgeç</Button><Button variant="primary" icon={CalendarPlus} onClick={() => { platformService(store).extendLicense(t.id, days); toast(`Lisans ${formatDate(newEnd, { year: true })} tarihine uzatıldı`); onClose() }}>{days} gün uzat</Button></>}
+      footer={<><Button variant="ghost" onClick={onClose}>Vazgeç</Button><Button variant="primary" icon={CalendarPlus} onClick={() => { platformService(store).extendLicense(t.id, days, billing); toast(`Lisans ${formatDate(newEnd, { year: true })} tarihine uzatıldı`); onClose() }}>{days >= 365 ? "1 yıl" : `${days} gün`} uzat</Button></>}
     >
       <LicenseCell ls={ls} days={t.license.days} />
       <Field label="Süre">
         <div className="ext-opts">
           {[30, 90, 180, 365].map((d) => (
-            <button key={d} className={cx('pay-q', days === d && 'on')} onClick={() => setDays(d)}><b>{d === 365 ? '1 yıl' : `${d} gün`}</b><span>{formatTRY(licenseFee(d))}</span></button>
+            <button key={d} className={cx('pay-q', days === d && 'on')} onClick={() => setDays(d)}><b>{d === 365 ? '1 yıl' : `${d} gün`}</b><span>{formatTRY(licenseFee(d, d >= 365 ? 'yearly' : 'monthly'))}</span></button>
           ))}
         </div>
       </Field>
       <div className="summary-box" style={{ background: 'var(--surface-2)', borderRadius: 14, padding: '12px 14px' }}>
         <div className="sum-row"><span className="muted">Mevcut bitiş</span><span>{formatDate(ls.end, { year: true })}</span></div>
         <div className="sum-row"><span className="muted">Yeni bitiş</span><b>{formatDate(newEnd, { year: true })}</b></div>
-        <div className="sum-row"><span className="muted">Tutar ({PLAN.name})</span><b>{formatTRY(licenseFee(days))}</b></div>
+        <div className="sum-row"><span className="muted">Lisans tipi</span><span>{BILLING_LABEL[billing]}{billing === 'yearly' && <span className="t-small" style={{ color: 'var(--success)', marginLeft: 6 }}>{formatTRY(yearlySaving)} kazanç</span>}</span></div>
+        <div className="sum-row"><span className="muted">Tutar ({PLAN.name})</span><b>{formatTRY(fee)}</b></div>
         {ls.remaining < 0 && <p className="t-small muted" style={{ marginTop: 6 }}>Süre dolduğu için yeni dönem bugünden başlar.</p>}
       </div>
     </Modal>
@@ -269,11 +277,11 @@ function NewBusiness({ onClose, onCreated }: { onClose: () => void; onCreated: (
       <div className="grid-2">
         <Field label="Lisans süresi" hint={`Bitiş: ${formatDate(addDays(todayIstanbul(), f.licenseDays), { year: true })}`}>
           <Select value={f.licenseDays} onChange={(e) => setF({ ...f, licenseDays: Number(e.target.value) })}>
-            {[[14, '14 gün (deneme)'], [30, '30 gün'], [90, '90 gün'], [180, '180 gün'], [365, '1 yıl']].map(([d, l]) => <option key={d} value={d}>{l}</option>)}
+            {[[14, '14 gün (deneme)'], [30, '30 gün'], [90, '90 gün'], [180, '180 gün'], [365, '1 yıl (yıllık lisans)']].map(([d, l]) => <option key={d} value={d}>{l}</option>)}
           </Select>
         </Field>
-        <Field label="Paket" hint={f.licenseDays < 30 ? 'Deneme süresi ücretsiz' : `Lisans tutarı: ${formatTRY(licenseFee(f.licenseDays))}`}>
-          <div className="row" style={{ height: 40 }}><Badge tone="accent">{PLAN.name}</Badge><span className="t-small muted" style={{ marginLeft: 8 }}>{formatTRY(PLAN.monthly)}/ay</span></div>
+        <Field label="Paket" hint={f.licenseDays < 30 ? 'Deneme süresi ücretsiz' : `Lisans tutarı: ${formatTRY(licenseFee(f.licenseDays, f.licenseDays >= 365 ? 'yearly' : 'monthly'))}`}>
+          <div className="row" style={{ height: 40 }}><Badge tone="accent">{PLAN.name}</Badge><span className="t-small muted" style={{ marginLeft: 8 }}>{f.licenseDays >= 365 ? `Yıllık · ${formatTRY(PLAN.yearly)}/yıl` : `Aylık · ${formatTRY(PLAN.monthly)}/ay`}</span></div>
         </Field>
       </div>
       <p className="t-small muted">Hizmet kategorileri {businessTypeLabel(f.businessType).toLocaleLowerCase('tr-TR')} için hazır gelir; işletme sahibi hizmet, personel ve fiyatları kendi panelinden ekler.</p>

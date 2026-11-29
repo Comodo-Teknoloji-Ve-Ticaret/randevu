@@ -56,6 +56,19 @@ describe('platformService licenses & invites', () => {
     platformService(r.store, clock).extendLicense(t.id, 30)
     expect(r.store.read().tenants.find((x) => x.id === t.id)!.license).toEqual({ start: '2026-11-20', days: 60 })
   })
+  it('1 yıllık lisansla açılan işletme yıllık lisans olarak kaydedilir', () => {
+    const r = setup()
+    expect(create(r, { licenseDays: 365 }).license).toEqual({ start: '2026-11-20', days: 365, billing: 'yearly' })
+  })
+  it('yıllık uzatma lisansı yıllığa çevirir; aylık uzatma aylığa döndürür', () => {
+    const r = setup()
+    const t = create(r)
+    const svc = platformService(r.store, clock)
+    svc.extendLicense(t.id, 365, 'yearly')
+    expect(r.store.read().tenants.find((x) => x.id === t.id)!.license).toEqual({ start: '2026-11-20', days: 395, billing: 'yearly' })
+    svc.extendLicense(t.id, 30)
+    expect(r.store.read().tenants.find((x) => x.id === t.id)!.license).toEqual({ start: '2026-11-20', days: 425 })
+  })
   it('restarts an expired license from today', () => {
     const r = setup()
     const t = create(r)

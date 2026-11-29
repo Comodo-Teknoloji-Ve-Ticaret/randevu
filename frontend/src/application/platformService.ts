@@ -1,6 +1,6 @@
 import { licenseStatus } from '../domain/license'
 import { addDays, diffDays } from '../domain/time'
-import type { BusinessType, CategoryKey, Tenant } from '../domain/types'
+import type { Billing, BusinessType, CategoryKey, License, Tenant } from '../domain/types'
 import { istanbulClock, type Clock } from './appointmentService'
 import { isReservedSlug } from '../domain/links'
 import { normalizePhone } from '../domain/phone'
@@ -28,7 +28,11 @@ const STARTER_CATS: Record<BusinessType, [string, CategoryKey][]> = {
   diger: [['Hizmetler', 'diger']],
 }
 
-export interface NewSalon { name: string; slug: string; ownerName: string; branchName: string; plan?: Tenant['plan']; businessType?: BusinessType; licenseDays?: number }
+export interface NewSalon { name: string; slug: string; ownerName: string; branchName: string; plan?: Tenant['plan']; businessType?: BusinessType; licenseDays?: number; billing?: Billing }
+
+/** Lisans tipi: yıllıkta billing yazılır, aylıkta alan hiç olmaz (eski kayıtlarla aynı biçim). */
+const withBilling = (l: { start: string; days: number }, billing: Billing): License =>
+  billing === 'yearly' ? { start: l.start, days: l.days, billing: 'yearly' } : { start: l.start, days: l.days }
 
 export const newToken = () => Array.from({ length: 2 }, () => Math.random().toString(36).slice(2, 12).padEnd(10, '0')).join('')
 
@@ -55,7 +59,7 @@ export function platformService(store: Store, clock: Clock = istanbulClock) {
     const tenant: Tenant = {
       id: tid, name: input.name.trim(), slug, logoColor: '#6c5ce7', plan: 'tam', status: 'active', createdAt: today,
       onlineBooking: { enabled: true, requireApproval: true, maxDaysAhead: 30, minLeadMinutes: 120 },
-      businessType: type, license: { start: today, days: input.licenseDays ?? 30 }, invite: { token: newToken(), createdAt: today },
+      businessType: type, license: withBilling({ start: today, days: input.licenseDays ?? 30 }, input.billing ?? ((input.licenseDays ?? 30) >= 365 ? 'yearly' : 'monthly')), invite: { token: newToken(), createdAt: today },
       accounts: [{ id: newId('acc_'), name: 'POS cihazı', kind: 'pos', active: true }, { id: newId('acc_'), name: 'Banka hesabı', kind: 'bank', active: true }],
       expenseCategories: [...DEFAULT_EXPENSE_CATS], brands: [], productCategories: [],
     }
@@ -80,11 +84,12 @@ export function platformService(store: Store, clock: Clock = istanbulClock) {
   const setStatus = (tenantId: string, status: Tenant['status']) => patch(tenantId, (t) => ({ ...t, status }))
 
   /** Süresi geçmişse bugünden başlatır, değilse mevcut bitişe ekler. */
-  function extendLicense(tenantId: string, days: number) {
+  /** Lisans uzatma; son alınan lisansın tipi (aylık/yıllık) işletmenin lisans tipi olur. */
+  function extendLicense(tenantId: string, days: number, billing: Billing = 'monthly') {
     const today = clock().date
     patch(tenantId, (t) => {
       const end = addDays(t.license.start, t.license.days)
-      return { ...t, license: end < today ? { start: today, days } : { ...t.license, days: t.license.days + days } }
+      return { ...t, license: withBilling(end < today ? { start: today, days } : { start: t.license.start, days: t.license.days + days }, billing) }
     })
   }
 
