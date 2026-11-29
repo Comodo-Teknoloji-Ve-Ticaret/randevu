@@ -42,4 +42,4 @@ Animasyonlar (`.reveal`) yalnız JS açıksa ve "hareketi azalt" seçili değils
 
 Sektör kartlarındaki fotoğraflar (`assets/sektor/*.webp`, 420×560) CC0 lisanslıdır (ticari kullanım serbest, atıf gerekmez),
 Openverse üzerinden StockSnap ve rawpixel kaynaklarından alındı: kuaför "Hairdresser Cut", berber "Barber Razor",
-güzellik "Makeup Brush", tırnak "Pink Nail", cilt "Woman Skin", klinik "Chair Dentist" (StockSnap), spa "Free back massage spa image" (rawpixel).
+güzellik "Makeup Brush", tırnak "Pink Nail", cilt "Woman Skin", klinik "Chair Dentist", diyetisyen "Salad Lettuce" (StockSnap), spa "Free back massage spa image" (rawpixel).
