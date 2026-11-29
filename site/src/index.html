@@ -4,17 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   {{gtmHead}}
-  <title>{{name}} · Salon yönetim yazılımı: randevu, kasa ve müşteri</title>
-  <meta name="description" content="{{name}}: kuaför, berber ve güzellik salonları için online randevu, WhatsApp hatırlatma, kasa, prim, stok ve raporlar tek platformda. Aylık ₺{{priceMonthly}} ya da yıllık ₺{{priceYearly}}, tüm özellikler dahil." />
-  <meta name="theme-color" content="#122e50" />
+  <title>{{name}} · Salonlar için online randevu ve yönetim yazılımı</title>
+  <meta name="description" content="{{name}}: kuaför, berber ve güzellik salonları için online randevu, WhatsApp hatırlatma, kasa, prim, stok ve raporlar tek panelde. Aylık ₺{{priceMonthly}} ya da yıllık ₺{{priceYearly}}, tüm özellikler dahil." />
+  <meta name="theme-color" content="#134a41" />
   <link rel="icon" href="assets/brand/favicon-64.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
   <link rel="canonical" href="https://{{domainUrl}}/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="tr_TR" />
-  <meta property="og:title" content="{{name}} · Salonunuz tek platformda" />
-  <meta property="og:description" content="Online randevu, hatırlatma, kasa, prim, stok ve raporlar. Aylık ₺{{priceMonthly}} ya da yıllık ₺{{priceYearly}}, tüm özellikler dahil." />
-  <meta property="og:image" content="https://{{domainUrl}}/assets/shots/takvim.webp" />
+  <meta property="og:title" content="{{name}} · Salonunuzu tek panelden yönetin" />
+  <meta property="og:description" content="Online randevu, WhatsApp hatırlatma, kasa, prim, stok ve raporlar. Aylık ₺{{priceMonthly}} ya da yıllık ₺{{priceYearly}}." />
+  <meta property="og:image" content="https://{{domainUrl}}/assets/brand/logo.png" />
   <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/site.css" />
   <script>document.documentElement.className += ' js'</script>
@@ -48,6 +48,14 @@
       <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
       <symbol id="i-seat" viewBox="0 0 24 24"><path d="M6 11V6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v5"/><path d="M4 11h16v4H4zM7 15v5M17 15v5"/></symbol>
       <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/></symbol>
+      <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></symbol>
+      <symbol id="i-comb" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="5" rx="1.5"/><path d="M6.5 11v7M9.5 11v7M12.5 11v7M15.5 11v7M18.5 11v5"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3c.8 4.2 2.8 6.2 7 7-4.2.8-6.2 2.8-7 7-.8-4.2-2.8-6.2-7-7 4.2-.8 6.2-2.8 7-7Z"/><path d="M19 16.5c.3 1.5 1 2.2 2.5 2.5-1.5.3-2.2 1-2.5 2.5-.3-1.5-1-2.2-2.5-2.5 1.5-.3 2.2-1 2.5-2.5Z"/></symbol>
+      <symbol id="i-polish" viewBox="0 0 24 24"><rect x="7.5" y="11" width="9" height="10" rx="2.5"/><path d="M10 11V7.5h4V11M11 7.5V3h2v4.5"/></symbol>
+      <symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.1 1.8 3.5 1.8s2.5-.6 3.5-1.8M9 9.5h.01M15 9.5h.01"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14Z"/><path d="M5 19 13 11"/></symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/></symbol>
+      <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
     </defs>
   </svg>
 
@@ -56,214 +64,165 @@
       <a class="brand" href="#top" aria-label="{{name}} ana sayfa"><img class="brand-logo" src="assets/brand/logo.png" alt="{{name}}" width="520" height="120" /></a>
       <nav class="nav" aria-label="Sayfa bölümleri">
         <a href="#ozellikler">Özellikler</a>
-        <a href="#ekranlar">Ekranlar</a>
+        <a href="#sektorler">Sektörler</a>
         <a href="#online-randevu">Online randevu</a>
         <a href="#fiyat">Fiyat</a>
-        <a href="#sss">Sorular</a>
+        <a href="#sss">SSS</a>
       </nav>
       <div class="top-actions">
-        <a class="btn btn-outline login" href="panel/#/giris">Giriş yap</a>
-        <a class="btn btn-primary" href="{{wa}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>Demo isteyin</span></a>
+        <a class="phone-pill" href="{{telHref}}"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg>{{phone}}</a>
+        <a class="btn btn-line" href="panel/#/giris">Salon girişi</a>
+        <a class="btn btn-wa" href="{{wa}}" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
         <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mnav" aria-label="Menüyü aç"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
     </div>
     <nav class="mnav" id="mnav" aria-label="Menü">
       <a href="#ozellikler">Özellikler</a>
-      <a href="#ekranlar">Ekranlar</a>
+      <a href="#sektorler">Sektörler</a>
       <a href="#online-randevu">Online randevu</a>
       <a href="#fiyat">Fiyat</a>
-      <a href="#sss">Sorular</a>
+      <a href="#sss">Sık sorulanlar</a>
       <a href="panel/#/giris">Salon girişi</a>
+      <a class="btn btn-dark btn-block" href="{{telHref}}"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg>{{phone}}</a>
     </nav>
   </header>
 
   <main>
     <section class="hero">
       <div class="wrap hero-in">
-        <div class="hero-copy">
-          <p class="eyebrow">Salon yönetim yazılımı</p>
-          <h1>Randevu, kasa ve müşteri yönetimi <em>tek platformda.</em></h1>
-          <p class="lead">Kuaför, berber ve güzellik salonları için. Müşterileriniz randevusunu online alır, hatırlatmalar WhatsApp'tan gider; gün sonunda kasa, prim ve stok hazırdır.</p>
+        <div>
+          <span class="eyebrow">Salonlar için randevu ve yönetim yazılımı</span>
+          <h1>Salonunuzu <span>tek panelden yönetin.</span></h1>
+          <p class="lead">Kuaför, berber ve güzellik salonları için <b>online randevu</b>, WhatsApp hatırlatma, kasa, prim ve stok tek yerde. Telefon trafiği azalsın, koltuklarınız dolsun.</p>
           <div class="hero-cta">
-            <a class="btn btn-primary btn-lg" href="{{wa}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Demo isteyin</a>
-            <a class="btn btn-outline btn-lg" href="#fiyat">Fiyatları inceleyin <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-dark btn-lg" href="{{wa}}" target="_blank" rel="noopener">Demo isteyin <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-line btn-lg" href="{{telHref}}"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg>{{phone}}</a>
           </div>
-          <ul class="hero-points">
-            <li><svg class="ic"><use href="#i-check"/></svg>Kurulum yok, tarayıcıdan çalışır</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Bilgisayar, tablet ve telefonda</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Tüm özellikler tek pakette</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Kurulumda birebir destek</li>
-          </ul>
+          <div class="hero-stats">
+            <div><b>7/24</b><span>Online randevu</span></div>
+            <div><b>Tek dokunuş</b><span>WhatsApp hatırlatma</span></div>
+            <div><b>Tek panel</b><span>Kasa, prim ve stok</span></div>
+          </div>
         </div>
-        <div class="hero-visual">
-          <figure class="frame">
-            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img src="assets/shots/takvim.webp" width="1440" height="900" alt="Personel sütunlarıyla günlük randevu takvimi; üstte günün randevu sayısı, beklenen ciro ve doluluk" />
-          </figure>
-          <figure class="phone hero-phone reveal" style="--sb:#6b5ce5;--sbt:#fff;--fx:-24px;--fy:0px;--i:3"><div class="phone-body"><div class="phone-bar"><span>9:41</span><i></i><svg class="sb" aria-hidden="true"><use href="#i-status"/></svg></div><img src="assets/shots/randevu-mobil-2.webp" width="390" height="844" alt="Müşterinin telefonda gördüğü online randevu sayfası: hizmet seçimi" /></div></figure>
+        <div class="hero-visual" aria-label="Panel örneği">
+          <div class="mock">
+            <div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span>randevunhazır.com/panel</span></div>
+            <div class="mock-body">
+              <div class="notif">
+                <span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+                <div><small>Yeni online randevu</small><b>Elif Kaya · Yarın 14:30</b><span>Saç kesimi + fön · Ayşe</span></div>
+              </div>
+              <div class="agenda">
+                <div class="agenda-head">Ayşe Yılmaz · Bugün <em>8 randevu</em></div>
+                <div class="slot"><time>09:30</time><div><b>Zeynep Arıkan</b><span>Dip boya</span></div><span class="tag done">Geldi</span></div>
+                <div class="slot"><time>11:00</time><div><b>Mert Kaya</b><span>Saç kesimi</span></div><span class="tag ok">Onaylandı</span></div>
+                <div class="slot free"><time>13:30</time><div>Boş · online randevuya açık</div></div>
+                <div class="slot"><time>14:30</time><div><b>Elif Kaya</b><span>Kesim + fön</span></div><span class="tag new">Yeni</span></div>
+              </div>
+              <div class="stats">
+                <div><small>Bugün</small><b>12 randevu</b></div>
+                <div><small>Doluluk</small><b>%78</b></div>
+                <div><small>Beklenen ciro</small><b>₺18.400</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="toast"><span class="wa"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></span><div><b>Hatırlatmalar gönderildi</b><span>Yarınki 7 randevu · WhatsApp</span></div></div>
         </div>
       </div>
     </section>
 
-    <section class="sectors" aria-label="Kimler için">
-      <div class="wrap sectors-in">
-        <p>Randevuyla çalışan işletmeler için</p>
-        <ul><li>Kadın kuaförü</li><li>Berber</li><li>Güzellik merkezi</li><li>Tırnak stüdyosu</li><li>Cilt bakımı &amp; lazer</li><li>Spa &amp; masaj</li><li>Klinik</li></ul>
-      </div>
-    </section>
-
-    <section class="sec">
+    <section class="sec-tight">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">Neden {{name}}</p>
-          <h2>Salonun günlük işini kolaylaştırır</h2>
-          <p class="sub">Defter, ayrı ayrı programlar ve hesap makinesi yerine tek bir sistem.</p>
-        </div>
-        <div class="values">
-          <article class="value reveal" style="--i:0"><span class="ib"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span><h3>Daha az telefon trafiği</h3><p>Müşteri boş saatleri görür, randevusunu kendisi alır. Siz yalnızca onaylarsınız.</p></article>
-          <article class="value reveal" style="--i:1"><span class="ib"><svg class="ic" aria-hidden="true"><use href="#i-seat"/></svg></span><h3>Daha az boş koltuk</h3><p>Yarınki randevulara WhatsApp hatırlatması tek ekrandan, sırayla gider; unutulan randevu azalır.</p></article>
-          <article class="value reveal" style="--i:2"><span class="ib"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></span><h3>Ay sonu hesap hazır</h3><p>Her adisyon personele işlenir; prim, ciro ve gider kendiliğinden hesaplanır.</p></article>
+        <div class="band">
+          <div><span class="n">01</span><div><b>Hızlı kurulum</b><p>Hizmet, personel ve fiyatlarınızı birlikte tanımlıyoruz.</p></div></div>
+          <div><span class="n">02</span><div><b>Size özel bağlantı</b><p>randevunhazir.com.tr/salonunuz ve yazdırılabilir QR afiş.</p></div></div>
+          <div><span class="n">03</span><div><b>Birebir destek</b><p>Kurulum ve sorularınız için: {{phone}}</p></div></div>
         </div>
       </div>
     </section>
 
-    <section class="sec sec-alt" id="ozellikler">
+    <section class="sec" id="sektorler">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">Özellikler</p>
-          <h2>Salonu yönetmek için gereken her şey</h2>
-          <p class="sub">Hepsi aynı pakette; “bu özellik üst pakette” derdi yok.</p>
+        <div class="head">
+          <div><span class="eyebrow">Sektörler</span><h2>Randevuyla çalışan her salon için</h2></div>
+          <p>Çalışma düzeninize uygun online randevu sayfası; müşterileriniz boş saatleri görüp randevusunu kendisi alsın.</p>
         </div>
-        <div class="feats">
-          <article class="feat"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><h3>Randevu takvimi</h3><p>Her personel kendi sütununda. Randevu verin, sürükleyerek taşıyın; randevusuz gelen müşteriyi tek adımda ekleyin.</p></article>
-          <article class="feat"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><h3>Online randevu sayfası</h3><p>Salonunuza özel kısa bağlantı ve QR kod. Müşteri hizmeti, personeli ve boş saati seçer; randevu takviminize düşer.</p></article>
-          <article class="feat"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg><h3>WhatsApp hatırlatma</h3><p>Yarınki randevulara hatırlatmayı tek ekrandan, sırayla gönderin. Kampanya mesajı yalnızca izin veren müşteriye gider.</p></article>
-          <article class="feat"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><h3>Müşteri kartı</h3><p>Geçmiş randevular, notlar, harcama, borç ve boya formülleri tek kartta. Müşteri geldiğinde her şey önünüzde.</p></article>
-          <article class="feat"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg><h3>Kasa ve adisyon</h3><p>Nakit, kart, havale ve veresiye. Giderleri girin, gün sonunu alın; kasada ne olması gerektiği hep belli.</p></article>
-          <article class="feat"><svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg><h3>Personel primleri</h3><p>Hizmet ve ürün satışından prim kendiliğinden hesaplanır. Personel isterse yalnızca kendi primini görür.</p></article>
-          <article class="feat"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg><h3>Stok</h3><p>Ürün giriş-çıkışı, sayım ve azalan ürün uyarısı. Ürün listenizi Excel'den tek seferde aktarın.</p></article>
-          <article class="feat"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><h3>Paket satışı</h3><p>Seans paketleri tanımlayıp satın; müşterinin kalan seansları kendiliğinden takip edilir.</p></article>
-          <article class="feat"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><h3>Raporlar</h3><p>Ciro, doluluk, yeni ve geri dönen müşteri, gelmeme oranı. Dilediğiniz dönem için, CSV olarak da.</p></article>
-          <article class="feat"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg><h3>Çoklu şube</h3><p>Tüm şubeler tek hesapta. Raporlara şube şube ya da toplu bakın; çalışanın hangi şubeyi göreceğini siz seçin.</p></article>
-          <article class="feat"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><h3>Kişiye özel yetkiler</h3><p>Resepsiyon kasayı görsün mü, personel raporları görsün mü? Kutucukları işaretleyerek siz karar verin.</p></article>
-          <article class="feat"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><h3>Telefon ve tablet</h3><p>Uygulama indirmeden telefonun tarayıcısından açılır. Salonda değilken de günü takip edin.</p></article>
+        <div class="sectors">
+          <div class="sector" style="--g:linear-gradient(160deg,#1f9781,#134a41)"><svg class="ic" aria-hidden="true"><use href="#i-scissors"/></svg><small>Online randevu</small><b>Kadın kuaförü</b></div>
+          <div class="sector" style="--g:linear-gradient(160deg,#3d5664,#14222b)"><svg class="ic" aria-hidden="true"><use href="#i-comb"/></svg><small>Online randevu</small><b>Berber</b></div>
+          <div class="sector" style="--g:linear-gradient(160deg,#a06a8c,#5b3552)"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg><small>Online randevu</small><b>Güzellik merkezi</b></div>
+          <div class="sector" style="--g:linear-gradient(160deg,#c47a5f,#7c4232)"><svg class="ic" aria-hidden="true"><use href="#i-polish"/></svg><small>Online randevu</small><b>Tırnak stüdyosu</b></div>
+          <div class="sector" style="--g:linear-gradient(160deg,#4f8fa8,#24526a)"><svg class="ic" aria-hidden="true"><use href="#i-face"/></svg><small>Online randevu</small><b>Cilt bakımı &amp; lazer</b></div>
+          <div class="sector" style="--g:linear-gradient(160deg,#76a067,#3b5d34)"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg><small>Online randevu</small><b>Spa &amp; masaj</b></div>
+          <div class="sector" style="--g:linear-gradient(160deg,#4a7aa3,#233f5e)"><svg class="ic" aria-hidden="true"><use href="#i-cross"/></svg><small>Online randevu</small><b>Klinik</b></div>
         </div>
       </div>
     </section>
 
-    <section class="sec" id="ekranlar">
+    <section class="sec sec-tight" id="ozellikler">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">Ekranlar</p>
-          <h2>Sade, hızlı ve anlaşılır ekranlar</h2>
-          <p class="sub">Resepsiyonda yoğun saatlerde bile birkaç dokunuşla iş biter.</p>
+        <div class="head">
+          <div><span class="eyebrow">Özellikler</span><h2>Salonu yönetmek için gereken her şey</h2></div>
+          <p>Defter, ayrı programlar ve hesap makinesi yerine tek, sade ve hızlı bir panel. Hepsi aynı pakette.</p>
         </div>
-        <div class="tabs" role="tablist" aria-label="Ekran görüntüleri">
-          <button type="button" role="tab" aria-selected="true" aria-controls="shot" data-src="assets/shots/takvim.webp" data-alt="Günlük randevu takvimi" data-cap="Günün tamamı tek bakışta: kim, ne zaman, hangi hizmet; beklenen ciro ve doluluk üstte.">Takvim</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="shot" data-src="assets/shots/kasa.webp" data-alt="Kasa ve adisyonlar" data-cap="Salonda bekleyen adisyonlar, bugün kapananlar, veresiye ve gün sonu aynı ekranda.">Kasa</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="shot" data-src="assets/shots/raporlar.webp" data-alt="Raporlar" data-cap="Ciro, doluluk, gelmeme oranı ve en çok kazandıran hizmetler; tarih ve şube seçerek.">Raporlar</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="shot" data-src="assets/shots/musteriler.webp" data-alt="Müşteri listesi" data-cap="Tüm müşteriler, son gelişleri ve harcamalarıyla. Uzun süredir gelmeyenleri kolayca bulun.">Müşteriler</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="shot" data-src="assets/shots/mesajlar.webp" data-alt="Mesajlar" data-cap="Hatırlatma ve kampanya mesajları, gönderim durumlarıyla birlikte.">Mesajlar</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="shot" data-src="assets/shots/yetkiler.webp" data-alt="Kullanıcı yetkileri" data-cap="Her çalışana kutucuklarla ayrı yetki: takvim, kasa, stok, raporlar…">Yetkiler</button>
-        </div>
-        <figure class="frame frame-big" id="shot" role="tabpanel">
-          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <img src="assets/shots/takvim.webp" width="1440" height="900" loading="lazy" alt="Günlük randevu takvimi" />
-        </figure>
-        <p class="shot-cap" aria-live="polite">Günün tamamı tek bakışta: kim, ne zaman, hangi hizmet; beklenen ciro ve doluluk üstte.</p>
-      </div>
-    </section>
-
-    <section class="sec sec-alt" id="telefon">
-      <div class="wrap split">
-        <div class="split-copy">
-          <p class="eyebrow">Telefonda</p>
-          <h2>Salonunuz cebinizde</h2>
-          <p class="sub">Uygulama indirmeden, telefonun tarayıcısından. Salonda değilken bile gününüz elinizin altında.</p>
-          <ul class="checks">
-            <li><span class="dot"><svg class="ic"><use href="#i-check"/></svg></span><div><b>Günün randevuları</b><p>Personeli seçin, gününü görün; boş saate dokunup randevu verin.</p></div></li>
-            <li><span class="dot"><svg class="ic"><use href="#i-check"/></svg></span><div><b>Müşteri kartı ve boya formülleri</b><p>Geçen sefer hangi boya, kaç gram? Müşteri kartında, beğenilen en üstte.</p></div></li>
-            <li><span class="dot"><svg class="ic"><use href="#i-check"/></svg></span><div><b>Hatırlatma ve raporlar</b><p>Yarınki hatırlatmalar ve ciro, doluluk raporları her yerde yanınızda.</p></div></li>
-          </ul>
-        </div>
-        <div class="phones" data-reveal-group>
-          <figure class="phone reveal" style="--fx:28px;--fy:0px;--i:0"><div class="phone-body"><div class="phone-bar"><span>9:41</span><i></i><svg class="sb" aria-hidden="true"><use href="#i-status"/></svg></div><img src="assets/shots/tel-takvim.webp" width="390" height="844" loading="lazy" alt="Telefonda günlük takvim: üstte personel seçimi, saat saat randevular" /></div></figure>
-          <figure class="phone reveal" style="--sb:#acadb6;--fx:28px;--fy:0px;--i:2"><div class="phone-body"><div class="phone-bar"><span>9:41</span><i></i><svg class="sb" aria-hidden="true"><use href="#i-status"/></svg></div><img src="assets/shots/tel-musteri.webp" width="390" height="844" loading="lazy" alt="Telefonda müşteri kartı: boya kartında renk formülleri" /></div></figure>
+        <div class="cards">
+          <article class="card reveal" style="--i:0"><span class="ib"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><h3>Online randevu sayfası</h3><p>Salonunuza özel kısa bağlantı ve QR kod. Müşteri hizmeti, personeli ve boş saati seçer; aynı saate iki kişi yazılamaz.</p></article>
+          <article class="card reveal" style="--i:1"><span class="ib"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg></span><h3>WhatsApp hatırlatma</h3><p>Yarınki randevulara hatırlatmayı tek ekrandan, sırayla gönderin. Kampanya mesajı yalnızca izin veren müşteriye gider.</p></article>
+          <article class="card reveal" style="--i:2"><span class="ib"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><h3>Randevu takvimi</h3><p>Her personel kendi sütununda. Randevu verin, sürükleyerek taşıyın; randevusuz gelen müşteriyi tek adımda ekleyin.</p></article>
+          <article class="card reveal" style="--i:0"><span class="ib"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Müşteri kartı ve boya formülü</h3><p>Geçmiş randevular, notlar, harcama ve boya formülleri tek kartta. Müşteri geldiğinde her şey önünüzde.</p></article>
+          <article class="card reveal" style="--i:1"><span class="ib"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg></span><h3>Kasa ve adisyon</h3><p>Nakit, kart, havale ve veresiye. Giderleri girin, gün sonunu alın; kasada ne olması gerektiği hep belli.</p></article>
+          <article class="card reveal" style="--i:2"><span class="ib"><svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg></span><h3>Personel primleri</h3><p>Hizmet ve ürün satışından prim kendiliğinden hesaplanır. Personel isterse yalnızca kendi primini görür.</p></article>
+          <article class="card reveal" style="--i:0"><span class="ib"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><h3>Stok ve paket satışı</h3><p>Ürün giriş-çıkışı, azalan ürün uyarısı ve seans paketleri. Kalan seanslar kendiliğinden düşer.</p></article>
+          <article class="card reveal" style="--i:1"><span class="ib"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Raporlar</h3><p>Ciro, doluluk, yeni ve geri dönen müşteri, gelmeme oranı. Dilediğiniz dönem için, CSV olarak da.</p></article>
+          <article class="card reveal" style="--i:2"><span class="ib"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Çoklu şube ve yetkiler</h3><p>Tüm şubeler tek hesapta. Her çalışan yalnızca sizin izin verdiğiniz ekranları görür.</p></article>
         </div>
       </div>
     </section>
 
     <section class="sec" id="online-randevu">
-      <div class="wrap split rev">
-        <div class="split-copy">
-          <p class="eyebrow">Online randevu</p>
+      <div class="wrap split">
+        <div>
+          <span class="eyebrow">Online randevu</span>
           <h2>Müşteriniz randevusunu gece 11'de de alabilsin</h2>
-          <p class="sub">Her salonun kendi randevu sayfası var. Müşteri yalnızca boş saatleri görür; aynı saate iki kişi yazılamaz.</p>
+          <p>Her salonun kendi randevu sayfası var. Müşteri yalnızca boş saatleri görür; randevu doğrudan takviminize düşer.</p>
           <ul class="checks">
-            <li><span class="dot"><svg class="ic"><use href="#i-check"/></svg></span><div><b>Bağlantınızı paylaşın</b><p><span class="code">{{domain}}/salonunuz</span> gibi kısa bir adres. Instagram, Google İşletme profili ya da WhatsApp'ta paylaşın.</p></div></li>
-            <li><span class="dot"><svg class="ic"><use href="#i-check"/></svg></span><div><b>QR kodu asın</b><p>Hazır A4 afişi yazdırın; tezgâha, aynaya, vitrine koyun. Müşteri kamerayla okutup randevu alır.</p></div></li>
-            <li><span class="dot"><svg class="ic"><use href="#i-check"/></svg></span><div><b>Randevu takviminize düşer</b><p>İsterseniz önce siz onaylarsınız; onay bekleyenler takvimde ayrıca listelenir.</p></div></li>
+            <li><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Bağlantınızı paylaşın</b><p><span class="code">randevunhazir.com.tr/salonunuz</span> gibi kısa bir adres. Instagram, Google İşletme profili ya da WhatsApp'ta paylaşın.</p></div></li>
+            <li><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>QR kodu asın</b><p>Hazır A4 afişi yazdırın; tezgâha, aynaya, vitrine koyun. Müşteri kamerayla okutup randevu alır.</p></div></li>
+            <li><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Siz onaylayın</b><p>İsterseniz randevular önce sizin onayınıza düşer; onay bekleyenler ayrıca listelenir.</p></div></li>
           </ul>
         </div>
-        <div class="phones" data-reveal-group>
-          <figure class="phone reveal" style="--sb:#6b5ce5;--sbt:#fff;--fx:-28px;--fy:0px;--i:0"><div class="phone-body"><div class="phone-bar"><span>9:41</span><i></i><svg class="sb" aria-hidden="true"><use href="#i-status"/></svg></div><img src="assets/shots/randevu-mobil-2.webp" width="390" height="844" loading="lazy" alt="Online randevu: hizmet seçimi" /></div></figure>
-          <figure class="phone reveal" style="--sb:#6b5ce5;--sbt:#fff;--fx:-28px;--fy:0px;--i:2"><div class="phone-body"><div class="phone-bar"><span>9:41</span><i></i><svg class="sb" aria-hidden="true"><use href="#i-status"/></svg></div><img src="assets/shots/randevu-saat.webp" width="390" height="844" loading="lazy" alt="Online randevu: yalnızca boş saatler gösterilir" /></div></figure>
+        <div class="phone-wrap" aria-label="Online randevu sayfası örneği">
+          <div class="phone reveal"><div class="screen">
+            <div class="p-status" aria-hidden="true"><span>9:41</span><svg class="ic"><use href="#i-status"/></svg></div>
+            <div class="p-head"><b>Studio Lara</b><span>Lara, Antalya · Online randevu</span></div>
+            <div class="p-body">
+              <span class="p-step">Hizmet</span>
+              <div class="p-svc"><div><b>Saç kesimi + fön</b><span>60 dk · Ayşe Yılmaz</span></div><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
+              <span class="p-step">Gün</span>
+              <div class="days"><div>Pzt<b>30</b></div><div class="on">Sal<b>1</b></div><div>Çar<b>2</b></div><div>Per<b>3</b></div><div>Cum<b>4</b></div></div>
+              <span class="p-step">Saat</span>
+              <div class="times"><span>10:00</span><span class="off">10:30</span><span>11:00</span><span>13:30</span><span class="on">14:30</span><span class="off">15:00</span></div>
+              <div class="p-btn">Randevuyu onayla</div>
+            </div>
+          </div></div>
         </div>
       </div>
     </section>
 
-    <section class="sec sec-alt" id="video">
+    <section class="sec sec-tight">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">40 saniyede</p>
-          <h2>{{name}} nasıl çalışır?</h2>
-          <p class="sub">Müşterinin randevu almasından gün sonu raporuna kadar.</p>
-        </div>
-        <figure class="frame frame-video">
-          <button type="button" class="sound-btn" id="soundBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Sesli izle</button>
-          <video id="promo" controls muted loop playsinline preload="none" width="1920" height="1080" poster="assets/video/tanitim-poster.webp" aria-label="{{name}} tanıtım videosu">
-            <source src="assets/video/tanitim.mp4" type="video/mp4" />
-          </video>
-        </figure>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">Güven</p>
-          <h2>Verileriniz güvende, erişim sizin kontrolünüzde</h2>
-        </div>
-        <div class="trust">
-          <div class="reveal" style="--i:0"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><h3>Şifreli bağlantı</h3><p>Panel ve randevu sayfası her zaman şifreli (HTTPS) bağlantıyla açılır.</p></div>
-          <div class="reveal" style="--i:1"><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg><h3>Türkiye'deki sunucular</h3><p>Salon ve müşteri verileri Türkiye'deki sunucularda saklanır.</p></div>
-          <div class="reveal" style="--i:2"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><h3>Kişiye özel yetki</h3><p>Her çalışan yalnızca sizin izin verdiğiniz ekranları görür.</p></div>
-          <div class="reveal" style="--i:3"><svg class="ic" aria-hidden="true"><use href="#i-consent"/></svg><h3>İzinli iletişim</h3><p>Randevu sayfasında aydınlatma metni ve ayrı açık rıza; kampanya mesajı yalnız izin verene.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec sec-alt">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">Başlamak</p>
-          <h2>Üç adımda salonunuz hazır</h2>
-        </div>
-        <ol class="how">
-          <li class="reveal" style="--i:0"><h3>Bize yazın</h3><p>Salonunuzu, şube ve personel sayınızı konuşalım; size uygun kurulumu planlayalım.</p></li>
-          <li class="reveal" style="--i:1"><h3>Hesabınızı açalım</h3><p>Hizmetlerinizi, fiyatlarınızı ve personelinizi birlikte sisteme tanımlıyoruz.</p></li>
-          <li class="reveal" style="--i:2"><h3>Bağlantınızı paylaşın</h3><p>Randevu bağlantınızı ve QR kodunuzu müşterilerinize duyurun; ilk online randevunuz gelsin.</p></li>
+        <div class="head center"><div><span class="eyebrow">3 adımda başlayın</span><h2>Online randevuya hemen geçin</h2></div></div>
+        <ol class="steps">
+          <li class="reveal" style="--i:0"><span class="n">01</span><h3>Bize ulaşın</h3><p>Salonunuzu, şube ve personel sayınızı konuşalım; size uygun kurulumu planlayalım.</p></li>
+          <li class="reveal" style="--i:1"><span class="n">02</span><h3>Hesabınızı birlikte kuralım</h3><p>Hizmetlerinizi, fiyatlarınızı, personelinizi ve çalışma saatlerinizi sisteme tanımlıyoruz.</p></li>
+          <li class="reveal" style="--i:2"><span class="n">03</span><h3>Bağlantınızı paylaşın</h3><p>Randevu bağlantınızı ve QR kodunuzu müşterilerinize duyurun; ilk online randevunuz gelsin.</p></li>
         </ol>
       </div>
     </section>
 
     <section class="sec" id="fiyat">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">Fiyat</p>
-          <h2>Tek paket, sürpriz yok</h2>
-          <p class="sub">Tüm özellikler her salonda açık. Aylık ödeyin ya da yıllık ödeyip tasarruf edin.</p>
-        </div>
+        <div class="head center"><div><span class="eyebrow">Fiyat</span><h2>Tek paket, sürpriz yok</h2></div><p>Tüm özellikler her salonda açık. Aylık ödeyin ya da yıllık ödeyip tasarruf edin.</p></div>
         <div class="price">
           <input type="radio" name="period" id="p-m" class="sr-only" checked />
           <input type="radio" name="period" id="p-y" class="sr-only" />
@@ -284,51 +243,53 @@
             </div>
           </div>
           <ul class="price-list">
-            <li><svg class="ic"><use href="#i-check"/></svg>Randevu takvimi ve online randevu sayfası</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Kısa bağlantı ve yazdırılabilir QR afiş</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>WhatsApp hatırlatma ve doğum günü mesajları</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Kasa, adisyon, veresiye, gider, gün sonu</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Personel primleri</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Stok ve paket satışı</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Raporlar ve CSV dışa aktarma</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Birden çok şube ve kişiye özel yetkiler</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Kurulumda yardım ve destek</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Randevu takvimi ve online randevu sayfası</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Kısa bağlantı ve yazdırılabilir QR afiş</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>WhatsApp hatırlatma ve doğum günü mesajları</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Kasa, adisyon, veresiye, gider, gün sonu</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Personel primleri</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Stok ve paket satışı</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Raporlar ve CSV dışa aktarma</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Birden çok şube ve kişiye özel yetkiler</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Kurulumda yardım ve destek</li>
           </ul>
-          <a class="btn btn-primary btn-lg btn-block pm" href="{{waMonthly}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Aylık paket için bilgi alın</a>
-          <a class="btn btn-primary btn-lg btn-block py" href="{{waYearly}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Yıllık paket için bilgi alın</a>
+          <a class="btn btn-wa btn-lg btn-block pm" href="{{waMonthly}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Aylık paket için bilgi alın</a>
+          <a class="btn btn-wa btn-lg btn-block py" href="{{waYearly}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Yıllık paket için bilgi alın</a>
           <p class="price-mail">E-posta: <a href="{{mailHref}}">{{email}}</a></p>
         </div>
       </div>
     </section>
 
-    <section class="sec sec-alt" id="sss">
-      <div class="wrap narrow">
-        <div class="sec-head">
-          <p class="eyebrow">Sorular</p>
-          <h2>Sıkça sorulanlar</h2>
-        </div>
+    <section class="sec sec-tight" id="sss">
+      <div class="wrap">
+        <div class="head center"><div><span class="eyebrow">Sık sorulan sorular</span><h2>Merak edilenler</h2></div></div>
         <div class="faq">
           <details><summary>Bilgisayarıma bir şey kurmam gerekiyor mu?</summary><p>Hayır. {{name}} internet tarayıcısında çalışır; bilgisayar, tablet ya da telefondan kullanıcı adınız ve şifrenizle girersiniz.</p></details>
           <details><summary>Müşterilerimin uygulama indirmesi gerekiyor mu?</summary><p>Hayır. Müşteri, paylaştığınız bağlantıya tıklar ya da QR kodu okutur; randevu sayfanız telefonunda açılır.</p></details>
-          <details><summary>Çalışanlarım her şeyi görebilir mi?</summary><p>Hayır, siz ne izin verirseniz onu görürler. Her kullanıcı için takvim, kasa, stok, raporlar gibi yetkileri tek tek açıp kapatabilirsiniz. Kullanıcı ve yetki yönetimi yalnızca salon sahibindedir.</p></details>
+          <details><summary>Çalışanlarım her şeyi görebilir mi?</summary><p>Hayır, siz ne izin verirseniz onu görürler. Her kullanıcı için takvim, kasa, stok, raporlar gibi yetkileri tek tek açıp kapatabilirsiniz.</p></details>
           <details><summary>Birden fazla şubem var, hepsini yönetebilir miyim?</summary><p>Evet. Tüm şubeler tek hesapta durur; her çalışanın hangi şubeye erişeceğini siz seçersiniz, raporlara şube şube ya da toplu bakabilirsiniz.</p></details>
-          <details><summary>Müşterilerime izinsiz mesaj gider mi?</summary><p>Hayır. Randevu hatırlatması hizmetin parçasıdır; doğum günü ve kampanya mesajları ise yalnızca ticari ileti onayı veren müşterilere gönderilir. Online randevu sayfasında aydınlatma metni ve ayrı bir onay kutusu bulunur.</p></details>
+          <details><summary>Müşterilerime izinsiz mesaj gider mi?</summary><p>Hayır. Randevu hatırlatması hizmetin parçasıdır; doğum günü ve kampanya mesajları yalnızca ticari ileti onayı veren müşterilere gönderilir. Online randevu sayfasında aydınlatma metni ve ayrı bir onay kutusu bulunur.</p></details>
           <details><summary>Fiyata neler dahil?</summary><p>Bu sayfadaki tüm özellikler hem aylık (₺{{priceMonthly}}/ay) hem yıllık (₺{{priceYearly}}/yıl) ödemede dahildir; özellik kilidi ya da üst paket yoktur.</p></details>
           <details><summary>Yıllık ödemenin farkı ne?</summary><p>Özellikler aynıdır; yalnızca ödeme şekli değişir. Yıllık ödemede 365 günlük lisans için yılda bir kez ₺{{priceYearly}} ödersiniz. Bu, aylık ortalama ₺{{yearlyPerMonth}} demektir; 12 ay aylık ödemeye (₺{{yearlyFull}}) göre ₺{{yearlySaving}} daha az ödersiniz.</p></details>
-          <details><summary>Nasıl başlarım?</summary><p>WhatsApp'tan yazmanız ya da <a href="{{mailHref}}">{{email}}</a> adresine e-posta göndermeniz yeterli. Salonunuzu birlikte kuruyor, ilk günden kullanmaya başlamanızı sağlıyoruz.</p></details>
+          <details><summary>Nasıl başlarım?</summary><p>{{phone}} numarasından arayın, WhatsApp'tan yazın ya da <a href="{{mailHref}}">{{email}}</a> adresine e-posta gönderin. Salonunuzu birlikte kuruyor, ilk günden kullanmaya başlamanızı sağlıyoruz.</p></details>
         </div>
       </div>
     </section>
 
-    <section class="cta">
-      <div class="wrap cta-in">
-        <div>
-          <h2>Salonunuz için nasıl çalıştığını birlikte görelim.</h2>
-          <p>WhatsApp'tan yazın, ekranları size gösterelim. Ya da e-posta gönderin: <a href="{{mailHref}}">{{email}}</a></p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn btn-light btn-lg" href="{{wa}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Demo isteyin</a>
-          <a class="btn btn-ghost-dark btn-lg" href="panel/#/giris">Salon girişi</a>
+    <section class="sec sec-tight">
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <span class="eyebrow">İletişim ve destek</span>
+            <h2>Salonunuza uygun kurulumu birlikte yapalım</h2>
+            <p>Demo, kurulum ve sorularınız için bize doğrudan ulaşın.</p>
+            <a class="cta-line" href="{{telHref}}"><small>Kurulum ve destek hattı</small><b>{{phone}}</b></a>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-white btn-lg" href="{{telHref}}"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg>Hemen arayın</a>
+            <a class="btn btn-wa btn-lg" href="{{wa}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp'tan yazın</a>
+            <a class="btn btn-ghost-dark btn-lg" href="panel/#/giris">Salon girişi <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
         </div>
       </div>
     </section>
@@ -338,16 +299,16 @@
     <div class="wrap">
       <div class="foot-in">
         <div>
-          <img class="brand-logo-foot" src="assets/brand/logo-com.png" alt="{{name}}" width="640" height="148" loading="lazy" />
-          <p class="muted" style="margin-top:14px;max-width:360px">Kuaför, berber ve güzellik salonları için randevu, kasa ve müşteri yönetimi.</p>
+          <img class="brand-logo" src="assets/brand/logo.png" alt="{{name}}" width="520" height="120" loading="lazy" />
+          <p>Kuaför, berber ve güzellik salonları için online randevu, kasa ve müşteri yönetimi.</p>
         </div>
         <div>
           <h3>Ürün</h3>
-          <ul><li><a href="#ozellikler">Özellikler</a></li><li><a href="#online-randevu">Online randevu</a></li><li><a href="#fiyat">Fiyat</a></li><li><a href="#sss">Sık sorulanlar</a></li></ul>
+          <ul><li><a href="#ozellikler">Özellikler</a></li><li><a href="#sektorler">Sektörler</a></li><li><a href="#fiyat">Fiyat</a></li><li><a href="#sss">Sık sorulanlar</a></li></ul>
         </div>
         <div>
           <h3>İletişim</h3>
-          <ul><li><a href="{{wa}}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="{{mailHref}}">{{email}}</a></li><li><a href="panel/#/giris">Salon girişi</a></li></ul>
+          <ul><li><a href="{{telHref}}">{{phone}}</a></li><li><a href="{{wa}}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="{{mailHref}}">{{email}}</a></li><li><a href="panel/#/giris">Salon girişi</a></li></ul>
         </div>
       </div>
       <p class="foot-bottom">© {{year}} {{company}}. Tüm hakları saklıdır.</p>
@@ -357,51 +318,16 @@
   <a class="wa-float" href="{{wa}}" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></a>
 
   <script>
-    // Telefon menüsü
     (function () {
       var top = document.getElementById('top'), btn = top.querySelector('.menu-btn');
       btn.addEventListener('click', function () { var o = top.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); btn.setAttribute('aria-label', o ? 'Menüyü kapat' : 'Menüyü aç'); });
       top.querySelectorAll('.mnav a').forEach(function (a) { a.addEventListener('click', function () { top.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
     })();
-    // Görünürken beliren öğeler (bir kez). Gruptakiler grup ekrana girince birlikte, sırayla gelir.
     (function () {
       var els = document.querySelectorAll('.reveal');
-      var show = function (t) { (t.hasAttribute('data-reveal-group') ? t.querySelectorAll('.reveal') : [t]).forEach(function (e) { e.classList.add('in'); }); };
       if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }); }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-      var seen = [];
-      els.forEach(function (e) { var g = e.closest('[data-reveal-group]') || e; if (seen.indexOf(g) < 0) { seen.push(g); io.observe(g); } });
-    })();
-    // Ekran sekmeleri (JS kapalıysa ilk görüntü kalır)
-    (function () {
-      var tabs = document.querySelectorAll('.tabs [role=tab]'), img = document.querySelector('#shot img'), cap = document.querySelector('.shot-cap');
-      tabs.forEach(function (t) {
-        t.addEventListener('click', function () {
-          tabs.forEach(function (o) { o.setAttribute('aria-selected', String(o === t)); });
-          img.src = t.dataset.src; img.alt = t.dataset.alt; cap.textContent = t.dataset.cap;
-        });
-      });
-    })();
-    // Tanıtım videosu: görününce sessiz oynat, çıkınca durdur (hareket azaltma tercihine saygı)
-    (function () {
-      var v = document.getElementById('promo');
-      if (!v || !('IntersectionObserver' in window)) return;
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var userPaused = false;
-      v.addEventListener('pause', function () { if (!v.dataset.auto) userPaused = true; delete v.dataset.auto; });
-      new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting && !userPaused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-          else if (!e.isIntersecting && !v.paused) { v.dataset.auto = '1'; v.pause(); }
-        });
-      }, { threshold: 0.5 }).observe(v);
-    })();
-    // "Sesli izle": tıklayınca baştan, sesli oynat
-    (function () {
-      var v = document.getElementById('promo'), b = document.getElementById('soundBtn');
-      if (!v || !b) return;
-      b.addEventListener('click', function () { v.muted = false; v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); b.hidden = true; });
-      v.addEventListener('volumechange', function () { if (!v.muted) b.hidden = true; });
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.1 });
+      els.forEach(function (e) { io.observe(e); });
     })();
   </script>
 </body>

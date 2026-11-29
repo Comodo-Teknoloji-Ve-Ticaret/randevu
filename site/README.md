@@ -29,7 +29,9 @@ node site/build.mjs
 Not: Ekransız (headless) Chrome'un `<video>` öğesi bu dosyayı yalnız arka planla çizebiliyor; bu bir test kısıtı.
 Dosyayı doğrulamak için macOS'te `qlmanage -t` ya da QuickTime kullanın.
 Uygulama ekranları değişirse `assets/shots/` ve `video/frames/` görüntülerini yeniden alın (ekranlarda ürün adı da görünür).
-Tasarım: kurumsal, sade (İsviçre/minimal); renkler logodan — lacivert `#122E50`, turkuaz `#1F9781`, düğme `#0E7C69` (beyazla 5.1:1).
+Tasarım: sıcak kırık beyaz zemin (#F6F5F1), koyu yeşil-turkuaz paneller (#0D2F2B / düğme #134A41), WhatsApp yeşili #15803D; tüm renk çiftleri ≥5:1.
+Görseller ekran görüntüsü değil, HTML ile çizilmiş arayüz kartlarıdır (panel kartı, randevu telefonu) — her ekranda net.
+Önbellek: site.css içerik özetiyle sürümlenir (?v=…); sunucu index.html'leri her seferinde doğrular (deploy/site.web.config).
 Fiyat tek kartta; aylık/yıllık seçimi JS gerektirmez (radyo + CSS).
 Telefon ekranları (`assets/shots/tel-*.webp`) tek komutla yeniden alınır:
 `cd frontend && npx vite --port 5317` açıkken `node scripts/site-phone-shots.mjs`.

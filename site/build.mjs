@@ -1,5 +1,6 @@
 // Tanıtım sitesini üretir: site.config.json'daki ad, WhatsApp, fiyat… şablona yerleşir → dist/
 // Kullanım: node site/build.mjs   (bağımlılık yok)
+import { createHash } from 'node:crypto'
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -45,7 +46,13 @@ const gtmHead = gtm ? `<!-- Google Tag Manager -->
   <!-- /Google Tag Manager -->` : ''
 const gtmBody = gtm ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtm}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>` : ''
 
+// Telefon: gösterim ve tel: bağlantısı (0 ile başlıyorsa +90)
+const phoneDigits = String(cfg.phone ?? '').replace(/\D/g, '')
+const telHref = phoneDigits ? 'tel:+' + (phoneDigits.startsWith('0') ? '9' + phoneDigits : phoneDigits) : wa
+
 const values = {
+  phone: esc(cfg.phone || 'WhatsApp'),
+  telHref: esc(telHref),
   gtmHead,
   gtmBody,
   name: esc(cfg.name),
@@ -71,6 +78,9 @@ html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => {
   if (!(k in values)) throw new Error(`Şablonda bilinmeyen alan: ${m}`)
   return values[k]
 })
+// Önbellek: stil dosyası içeriğe göre sürümlenir; tarayıcı yeni sayfayı eski CSS ile birleştiremez
+const cssHash = createHash('sha1').update(readFileSync(join(root, 'assets/site.css'))).digest('hex').slice(0, 10)
+html = html.replaceAll('assets/site.css"', `assets/site.css?v=${cssHash}"`)
 
 const out = join(root, 'dist')
 rmSync(out, { recursive: true, force: true })
