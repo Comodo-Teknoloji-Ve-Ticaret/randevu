@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react'
 import { platformService, slugify } from '../../application/platformService'
 import { BUSINESS_TYPES, businessTypeLabel, licenseStatus, type LicenseStatus } from '../../domain/license'
 import { formatTRY } from '../../domain/money'
-import { BILLING_LABEL, billingOf, licenseFee, monthlyValue, PLAN, yearlySaving } from '../../domain/plan'
+import { BILLING_LABEL, billingOf, licenseFee, monthlyValue, PLAN, TRIAL_DAYS, yearlySaving } from '../../domain/plan'
 import { ticketTotals } from '../../domain/ticket'
 import { addDays, formatDate, todayIstanbul } from '../../domain/time'
 import type { BusinessType, Tenant } from '../../domain/types'
@@ -249,12 +249,13 @@ function ExtendModal({ tenantId, onClose }: { tenantId: string; onClose: () => v
 function NewBusiness({ onClose, onCreated }: { onClose: () => void; onCreated: (t: Tenant) => void }) {
   const store = useStore()
   const toast = useToast()
-  const [f, setF] = useState({ name: '', slug: '', ownerName: '', branchName: 'Merkez', businessType: 'kuafor' as BusinessType, licenseDays: 30 })
+  const [f, setF] = useState({ name: '', slug: '', ownerName: '', branchName: 'Merkez', businessType: 'kuafor' as BusinessType, licenseDays: 30, trial: true })
   const [err, setErr] = useState<string | null>(null)
   const slug = f.slug || slugify(f.name)
   return (
     <Drawer title="Yeni işletme" subtitle="İşletme, ilk şube, sahip hesabı ve davet linki oluşturulur" onClose={onClose} footer={<><Button variant="ghost" onClick={onClose}>Vazgeç</Button><Button variant="primary" disabled={!f.name.trim() || !f.ownerName.trim()} onClick={() => {
-      const r = platformService(store).createSalon({ ...f, slug })
+      const { trial: _trial, ...input } = f
+      const r = platformService(store).createSalon({ ...input, slug })
       if (!r.ok) { setErr(r.error === 'slug_taken' ? 'Bu bağlantı adı kullanılıyor' : 'Bilgileri kontrol edin'); return }
       toast(`${r.tenant.name} oluşturuldu`)
       onCreated(r.tenant)
@@ -276,11 +277,12 @@ function NewBusiness({ onClose, onCreated }: { onClose: () => void; onCreated: (
       </div>
       <div className="grid-2">
         <Field label="Lisans süresi" hint={`Bitiş: ${formatDate(addDays(todayIstanbul(), f.licenseDays), { year: true })}`}>
-          <Select value={f.licenseDays} onChange={(e) => setF({ ...f, licenseDays: Number(e.target.value) })}>
-            {[[14, '14 gün (deneme)'], [30, '30 gün'], [90, '90 gün'], [180, '180 gün'], [365, '1 yıl (yıllık lisans)']].map(([d, l]) => <option key={d} value={d}>{l}</option>)}
+          {/* Deneme ücretli 30 günle aynı süredir; ayrı değer yalnız formda tutulur. */}
+          <Select value={f.trial ? 'deneme' : String(f.licenseDays)} onChange={(e) => setF({ ...f, trial: e.target.value === 'deneme', licenseDays: e.target.value === 'deneme' ? TRIAL_DAYS : Number(e.target.value) })}>
+            {[['deneme', `${TRIAL_DAYS} gün (ücretsiz deneme)`], ['30', '30 gün'], ['90', '90 gün'], ['180', '180 gün'], ['365', '1 yıl (yıllık lisans)']].map(([d, l]) => <option key={d} value={d}>{l}</option>)}
           </Select>
         </Field>
-        <Field label="Paket" hint={f.licenseDays < 30 ? 'Deneme süresi ücretsiz' : `Lisans tutarı: ${formatTRY(licenseFee(f.licenseDays, f.licenseDays >= 365 ? 'yearly' : 'monthly'))}`}>
+        <Field label="Paket" hint={f.trial ? 'Deneme süresi ücretsiz' : `Lisans tutarı: ${formatTRY(licenseFee(f.licenseDays, f.licenseDays >= 365 ? 'yearly' : 'monthly'))}`}>
           <div className="row" style={{ height: 40 }}><Badge tone="accent">{PLAN.name}</Badge><span className="t-small muted" style={{ marginLeft: 8 }}>{f.licenseDays >= 365 ? `Yıllık · ${formatTRY(PLAN.yearly)}/yıl` : `Aylık · ${formatTRY(PLAN.monthly)}/ay`}</span></div>
         </Field>
       </div>

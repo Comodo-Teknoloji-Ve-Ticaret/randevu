@@ -8,7 +8,10 @@ export const BILLING_LABEL: Record<Billing, string> = { monthly: 'Aylık', yearl
 /** Lisans tipi yazılmamış eski kayıtlar aylıktır. */
 export const billingOf = (l: License): Billing => l.billing ?? 'monthly'
 
-/** Lisans tutarı. Aylık: gün → ay (365 gün = 12 ay), 14 günlük deneme ücretsiz. Yıllık: yıl başına ₺15.000. */
+/** Yeni işletmeye verilen ücretsiz deneme süresi (gün). Instagram/WhatsApp tekliflerindeki "30 gün ücretsiz" ile aynı olmalı. */
+export const TRIAL_DAYS = 30
+
+/** Lisans tutarı. Aylık: gün → ay (365 gün = 12 ay). Yıllık: yıl başına ₺15.000. Ücretsiz deneme tutar hesabına girmez (bkz. TRIAL_DAYS). */
 export const licenseFee = (days: number, billing: Billing = 'monthly') =>
   billing === 'yearly' ? Math.max(1, Math.round(days / 365)) * PLAN.yearly : Math.round((days * 12) / 365) * PLAN.monthly
 
