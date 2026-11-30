@@ -43,3 +43,7 @@ Animasyonlar (`.reveal`) yalnız JS açıksa ve "hareketi azalt" seçili değils
 Sektör kartlarındaki fotoğraflar (`assets/sektor/*.webp`, 420×560) CC0 lisanslıdır (ticari kullanım serbest, atıf gerekmez),
 Openverse üzerinden StockSnap ve rawpixel kaynaklarından alındı: kuaför "Hairdresser Cut", berber "Barber Razor",
 güzellik "Makeup Brush", tırnak "Pink Nail", cilt "Woman Skin", klinik "Chair Dentist", diyetisyen "Salad Lettuce" (StockSnap), spa "Free back massage spa image" (rawpixel).
+
+SEO/GEO: başlık ve açıklama arama terimlerine göre; JSON-LD (Organization, WebSite, SoftwareApplication + aylık/yıllık Offer,
+FAQPage) derlemede sayfadaki SSS ve özelliklerden üretilir; `llms.txt` (yapay zekâ arama motorları için özet), sitemap lastmod,
+robots.txt (/panel/ ve /api/ dizine kapalı). Paylaşım görseli `assets/og.png`: `node frontend/scripts/site-og-image.mjs`.

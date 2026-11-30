@@ -155,6 +155,32 @@ h2 { font-size: clamp(30px, 3.8vw, 44px); font-weight: 800; color: var(--ink); }
 .band b { display: block; font-size: 17px; }
 .band p { color: var(--on-dark-2); font-size: 14.5px; margin-top: 4px; }
 
+/* Nedir: tanım + özet bilgiler */
+.what { display: grid; gap: 32px; align-items: start; }
+@media (min-width: 960px) { .what { grid-template-columns: 1.2fr 1fr; gap: 64px; } }
+.what-lead { margin-top: 18px; font-size: 17.5px; color: var(--muted); }
+.what-lead b { color: var(--ink); }
+.facts { margin: 0; display: grid; gap: 12px; }
+.facts > div { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.facts dt { font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-700); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+
+/* Karşılaştırma */
+.compare { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; max-width: 1000px; margin: 0 auto; }
+.c-row { display: grid; grid-template-columns: 1fr 1.3fr 1.5fr; gap: 16px; padding: 16px 22px; border-bottom: 1px solid var(--line); font-size: 15px; align-items: center; }
+.c-row:last-child { border-bottom: 0; }
+.c-row > span:first-child { font-weight: 700; }
+.c-row > span:nth-child(2) { color: var(--muted); }
+.c-row > span:nth-child(3) { color: var(--brand-800); font-weight: 600; }
+.c-head { background: var(--brand-900); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.c-head > span:nth-child(2), .c-head > span:nth-child(3) { color: #fff; font-weight: 800; }
+@media (max-width: 640px) {
+  .c-row { grid-template-columns: 1fr; gap: 4px; padding: 14px 18px; }
+  .c-head { display: none; }
+  .c-row > span:nth-child(2)::before { content: 'Defter ve telefon: '; font-weight: 700; }
+  .c-row > span:nth-child(3)::before { content: 'RandevunHazır ile: '; font-weight: 800; }
+}
+
 /* Sektörler: sağdan sola kendiliğinden akan şerit (üzerine gelince durur); hareket azaltma açıksa elle kaydırılır */
 .sectors { overflow: hidden; margin: 0 -20px; padding: 6px 0 20px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
 @media (min-width: 720px) { .sectors { margin: 0 -32px; } }

@@ -4,19 +4,30 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   {{gtmHead}}
-  <title>{{name}} · Salonlar için online randevu ve yönetim yazılımı</title>
-  <meta name="description" content="{{name}}: kuaför, berber ve güzellik salonları için online randevu, WhatsApp hatırlatma, kasa, prim, stok ve raporlar tek panelde. Aylık ₺{{priceMonthly}} ya da yıllık ₺{{priceYearly}}, tüm özellikler dahil." />
+  <title>{{name}} | Kuaför, Berber ve Güzellik Salonu Randevu Programı</title>
+  <meta name="description" content="Kuaför, berber ve güzellik salonları için online randevu sistemi: WhatsApp hatırlatma, kasa, prim, stok ve raporlar tek panelde. Aylık ₺{{priceMonthly}}, kurulum desteğiyle." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#134a41" />
   <link rel="icon" href="assets/brand/favicon-64.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
   <link rel="canonical" href="https://{{domainUrl}}/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="tr_TR" />
-  <meta property="og:title" content="{{name}} · Salonunuzu tek panelden yönetin" />
+  <meta property="og:site_name" content="{{name}}" />
+  <meta property="og:url" content="https://{{domainUrl}}/" />
+  <meta property="og:title" content="{{name}} · Salon randevu ve yönetim programı" />
   <meta property="og:description" content="Online randevu, WhatsApp hatırlatma, kasa, prim, stok ve raporlar. Aylık ₺{{priceMonthly}} ya da yıllık ₺{{priceYearly}}." />
-  <meta property="og:image" content="https://{{domainUrl}}/assets/brand/logo.png" />
+  <meta property="og:image" content="https://{{domainUrl}}/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{{name}}: salonlar için online randevu, kasa ve müşteri yönetimi" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{name}} · Salon randevu ve yönetim programı" />
+  <meta name="twitter:description" content="Online randevu, WhatsApp hatırlatma, kasa, prim ve stok tek panelde. Aylık ₺{{priceMonthly}} ya da yıllık ₺{{priceYearly}}." />
+  <meta name="twitter:image" content="https://{{domainUrl}}/assets/og.png" />
   <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/site.css" />
+  <!--JSONLD-->
   <script>document.documentElement.className += ' js'</script>
   <script>/* eski uygulama linkleri (#/giris, #/r/salon…) panele */ if (/^#\/./.test(location.hash)) location.replace("panel/" + location.hash)</script>
 </head>
@@ -137,6 +148,39 @@
           <div><span class="n">01</span><div><b>Hızlı kurulum</b><p>Hizmet, personel ve fiyatlarınızı birlikte tanımlıyoruz.</p></div></div>
           <div><span class="n">02</span><div><b>Size özel bağlantı</b><p>randevunhazir.com.tr/salonunuz ve yazdırılabilir QR afiş.</p></div></div>
           <div><span class="n">03</span><div><b>Birebir destek</b><p>Kurulum ve sorularınız için: {{phone}}</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="nedir">
+      <div class="wrap">
+        <div class="what">
+          <div>
+            <span class="eyebrow">{{name}} nedir?</span>
+            <h2>Salonlar için online randevu ve işletme yönetimi programı</h2>
+            <p class="what-lead"><b>{{name}}</b>; kuaför, berber, güzellik merkezi, tırnak stüdyosu, spa ve klinikler için geliştirilmiş, tarayıcıdan çalışan bir randevu ve salon yönetim programıdır. Müşteriler salona özel bağlantıdan ya da QR koddan 7/24 randevu alır; salon randevuları, WhatsApp hatırlatmalarını, kasayı, personel primlerini, stoğu ve raporları tek panelden yönetir.</p>
+          </div>
+          <dl class="facts">
+            <div><dt>Kimler için</dt><dd>Kuaför, berber, güzellik merkezi, tırnak stüdyosu, cilt bakımı, spa, klinik, diyetisyen</dd></div>
+            <div><dt>Nasıl çalışır</dt><dd>Kurulum yok; bilgisayar, tablet ve telefonun tarayıcısından açılır</dd></div>
+            <div><dt>Müşteri tarafı</dt><dd>Uygulama indirmeden, bağlantı ya da QR kodla online randevu</dd></div>
+            <div><dt>Fiyat</dt><dd>Aylık ₺{{priceMonthly}} ya da yıllık ₺{{priceYearly}}; tüm özellikler dahil</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-tight" id="karsilastirma">
+      <div class="wrap">
+        <div class="head center"><div><span class="eyebrow">Neden {{name}}</span><h2>Defter ve telefonla mı, {{name}} ile mi?</h2></div><p>Salonun en çok zaman kaybettiren işleri tek panelde kendiliğinden çözülür.</p></div>
+        <div class="compare" role="table" aria-label="Karşılaştırma">
+          <div class="c-row c-head" role="row"><span role="columnheader">İş</span><span role="columnheader">Defter ve telefon</span><span role="columnheader">{{name}} ile</span></div>
+          <div class="c-row" role="row"><span role="cell">Randevu almak</span><span role="cell">Gün boyu telefon, makas elinizdeyken</span><span role="cell">Müşteri boş saati görüp kendisi alır, 7/24</span></div>
+          <div class="c-row" role="row"><span role="cell">Hatırlatma</span><span role="cell">Tek tek arama ya da hiç</span><span role="cell">Yarınki randevulara hazır WhatsApp mesajı, tek ekrandan</span></div>
+          <div class="c-row" role="row"><span role="cell">Çakışma</span><span role="cell">Aynı saate iki müşteri yazılabilir</span><span role="cell">Dolu saat seçilemez; personel ve şube bazında</span></div>
+          <div class="c-row" role="row"><span role="cell">Müşteri geçmişi</span><span role="cell">Hafızaya ve deftere bağlı</span><span role="cell">Geçmiş randevular, notlar ve boya formülü kartta</span></div>
+          <div class="c-row" role="row"><span role="cell">Kasa ve prim</span><span role="cell">Ay sonu hesap makinesiyle</span><span role="cell">Her adisyon işlenir; prim ve ciro kendiliğinden</span></div>
+          <div class="c-row" role="row"><span role="cell">Rapor</span><span role="cell">Yok ya da tahmini</span><span role="cell">Ciro, doluluk, gelmeme oranı; dönem ve şube seçerek</span></div>
         </div>
       </div>
     </section>
@@ -275,6 +319,10 @@
       <div class="wrap">
         <div class="head center"><div><span class="eyebrow">Sık sorulan sorular</span><h2>Merak edilenler</h2></div></div>
         <div class="faq">
+          <details><summary>{{name}} nedir?</summary><p>{{name}}; kuaför, berber, güzellik merkezi ve benzeri salonlar için online randevu, WhatsApp hatırlatma, kasa, prim, stok ve raporları tek panelde toplayan, tarayıcıdan çalışan bir salon yönetim programıdır.</p></details>
+          <details><summary>Online randevu sistemi salonuma ne kazandırır?</summary><p>Telefon trafiği azalır, müşteri mesai dışında da randevu alır, hatırlatmalar sayesinde gelmeyen müşteri azalır. Randevu, kasa ve prim aynı yerde olduğu için gün ve ay sonu hesabı kendiliğinden çıkar.</p></details>
+          <details><summary>Randevu bağlantımı Instagram ve Google'da paylaşabilir miyim?</summary><p>Evet. Salonunuza özel kısa bağlantıyı Instagram profilinize, Google İşletme profilinize ve WhatsApp'a ekleyebilir, hazır QR afişi salonunuza asabilirsiniz.</p></details>
+          <details><summary>WhatsApp hatırlatmaları nasıl gönderilir?</summary><p>Mesajlar ekranında yarınki randevular listelenir; her müşteri için hazır mesaj tek dokunuşla WhatsApp'ta açılır ve gönderilir. Kampanya mesajları yalnızca izin veren müşterilere gider.</p></details>
           <details><summary>Bilgisayarıma bir şey kurmam gerekiyor mu?</summary><p>Hayır. {{name}} internet tarayıcısında çalışır; bilgisayar, tablet ya da telefondan kullanıcı adınız ve şifrenizle girersiniz.</p></details>
           <details><summary>Müşterilerimin uygulama indirmesi gerekiyor mu?</summary><p>Hayır. Müşteri, paylaştığınız bağlantıya tıklar ya da QR kodu okutur; randevu sayfanız telefonunda açılır.</p></details>
           <details><summary>Çalışanlarım her şeyi görebilir mi?</summary><p>Hayır, siz ne izin verirseniz onu görürler. Her kullanıcı için takvim, kasa, stok, raporlar gibi yetkileri tek tek açıp kapatabilirsiniz.</p></details>
@@ -315,7 +363,7 @@
         </div>
         <div>
           <h3>Ürün</h3>
-          <ul><li><a href="#ozellikler">Özellikler</a></li><li><a href="#sektorler">Sektörler</a></li><li><a href="#fiyat">Fiyat</a></li><li><a href="#sss">Sık sorulanlar</a></li></ul>
+          <ul><li><a href="#nedir">{{name}} nedir?</a></li><li><a href="#karsilastirma">Karşılaştırma</a></li><li><a href="#ozellikler">Özellikler</a></li><li><a href="#sektorler">Sektörler</a></li><li><a href="#fiyat">Fiyat</a></li><li><a href="#sss">Sık sorulanlar</a></li></ul>
         </div>
         <div>
           <h3>İletişim</h3>

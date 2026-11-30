@@ -83,11 +83,55 @@ html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => {
 const cssHash = createHash('sha1').update(readFileSync(join(root, 'assets/site.css'))).digest('hex').slice(0, 10)
 html = html.replaceAll('assets/site.css"', `assets/site.css?v=${cssHash}"`)
 
+// Yapılandırılmış veri (JSON-LD): kuruluş, site, yazılım ürünü (fiyatlar) ve SSS — SSS metni sayfadakinden üretilir, ikisi hep aynı
+const plain = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim()
+const faq = [...html.matchAll(/<details><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)].map((m) => ({ q: plain(m[1]), a: plain(m[2]) }))
+const site = `https://${values.domainUrl}/`
+const features = [...html.matchAll(/<article class="card[^"]*"[^>]*>[\s\S]*?<h3>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1]))
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': site + '#org', name: cfg.company, brand: { '@type': 'Brand', name: cfg.name }, url: site, logo: site + 'assets/brand/logo.png', email: cfg.email,
+      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: '+' + (phoneDigits.startsWith('0') ? '9' + phoneDigits : phoneDigits), email: cfg.email, availableLanguage: 'Turkish', areaServed: 'TR' } },
+    { '@type': 'WebSite', '@id': site + '#website', url: site, name: cfg.name, inLanguage: 'tr-TR', publisher: { '@id': site + '#org' } },
+    { '@type': 'SoftwareApplication', '@id': site + '#app', name: cfg.name, url: site, applicationCategory: 'BusinessApplication', applicationSubCategory: 'Salon randevu ve işletme yönetimi',
+      operatingSystem: 'Web tarayıcısı (bilgisayar, tablet, telefon)', inLanguage: 'tr-TR', publisher: { '@id': site + '#org' },
+      description: plain(html.match(/<p class="what-lead">([\s\S]*?)<\/p>/)?.[1] ?? ''),
+      featureList: features,
+      offers: [
+        { '@type': 'Offer', name: 'Tam Paket · Aylık', price: String(monthly), priceCurrency: 'TRY', priceSpecification: { '@type': 'UnitPriceSpecification', price: String(monthly), priceCurrency: 'TRY', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } }, url: site + '#fiyat' },
+        { '@type': 'Offer', name: 'Tam Paket · Yıllık (365 gün)', price: String(yearly), priceCurrency: 'TRY', priceSpecification: { '@type': 'UnitPriceSpecification', price: String(yearly), priceCurrency: 'TRY', unitCode: 'ANN', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'ANN' } }, url: site + '#fiyat' },
+      ] },
+    { '@type': 'FAQPage', '@id': site + '#sss', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+}
+html = html.replace('<!--JSONLD-->', `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`)
+
 const out = join(root, 'dist')
 rmSync(out, { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
 writeFileSync(join(out, 'index.html'), html)
 cpSync(join(root, 'assets'), join(out, 'assets'), { recursive: true })
-writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: https://${values.domainUrl}/sitemap.xml\n`)
-writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://${values.domainUrl}/</loc></url></urlset>\n`)
+writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /panel/\nDisallow: /api/\n\nSitemap: https://${values.domainUrl}/sitemap.xml\n`)
+const today = new Date().toISOString().slice(0, 10)
+writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>\n`)
+// GEO: yapay zekâ arama motorları için özet (llms.txt) — sayfadaki bilgilerden üretilir
+writeFileSync(join(out, 'llms.txt'), `# ${cfg.name}
+
+> ${plain(html.match(/<p class="what-lead">([\s\S]*?)<\/p>/)?.[1] ?? '')}
+
+## Özet
+- Ürün: ${cfg.name} — salonlar için online randevu ve işletme yönetimi programı (Türkçe, web tabanlı)
+- Kimler için: kuaför, berber, güzellik merkezi, tırnak stüdyosu, cilt bakımı ve lazer, spa ve masaj, klinik, diyetisyen
+- Fiyat: aylık ₺${cfg.priceMonthly} ya da yıllık ₺${cfg.priceYearly} (365 gün); tüm özellikler dahil, tek paket
+- İletişim: ${cfg.phone} (telefon ve WhatsApp), ${cfg.email}
+- Web: ${site}
+- Üretici: ${cfg.company}
+
+## Özellikler
+${features.map((f) => '- ' + f).join('\n')}
+
+## Sık sorulan sorular
+${faq.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
+`)
 console.log(`Site hazır → ${out}`)
