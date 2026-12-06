@@ -67,6 +67,9 @@
   .tl { flex-wrap: wrap; }
   .tl-main { flex-basis: calc(100% - 44px); }
   .tl .tl-price { margin-left: 42px; } /* yalnız adisyon satırı; indirim/bahşiş alanlarını sağa itmesin */
+  .pay-row { flex-wrap: wrap; }
+  .pay-row .select { flex: 1 1 120px; }
+  .pay-row .pay-amount { flex: 1 1 160px; }
 }
 
 .payers-card { margin-top: 16px; }

@@ -249,6 +249,9 @@ const suites = {
       await go('/kasa'); await clickText('Yeni adisyon', '.ticket-list button'); await sleep(300)
       await page.evaluate(() => document.querySelectorAll('.cat-item')[0].click()); await sleep(200)
       await page.evaluate(() => [...document.querySelectorAll('.ticket-actions .btn-primary')].pop().click()); await sleep(300)
+      // Ödeme penceresi ve içindeki her öğe ekrana sığmalı (pencere sabit konumda; sayfa genişliği bunu yakalamaz)
+      const out = await page.evaluate(() => [...document.querySelectorAll('.modal, .modal *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.left < -1 || r.right > innerWidth + 1) }).map((e) => e.className || e.tagName))
+      if (out.length) throw new Error('ödeme penceresi ekrana sığmıyor: ' + out.slice(0, 4).join(', '))
       await clickText('Ödemeyi tamamla', '.modal button'); await sleep(300); await expectText('Kapandı')
       const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); if (over > 2) throw new Error('taşma ' + over)
     })
@@ -815,8 +818,9 @@ const suites = {
     await fresh('u_platform')
     await go('/platform')
     await step('Platform: tek paket (Tam Paket ₺2.000/ay) ve uzatma tutarı', async () => {
-      await expectText('Tam Paket'); await noText('Kurumsal'); await noText('Başlangıç')
+      await noText('Kurumsal'); await noText('Başlangıç')
       await page.evaluate(() => [...document.querySelectorAll('tbody tr')].find((r) => r.textContent.includes('Studio Lara')).querySelector('.btn').click()); await sleep(300)
+      await expectText('Tam Paket') // tabloda lisans tipi (Aylık/Yıllık) yazıyor; paket adı uzatma penceresinde
       await clickText('90 gün', '.modal .pay-q'); await expectText('₺6.000')
       await page.keyboard.press('Escape'); await sleep(200)
     })
