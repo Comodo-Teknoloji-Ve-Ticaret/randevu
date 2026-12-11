@@ -1,6 +1,6 @@
 import {
   BarChart3, Building2, CalendarDays, ChevronDown, Compass, Gift, LogOut, MessageSquare, Monitor, Moon, MoreHorizontal,
-  KeyRound, Package, PanelLeftClose, PanelLeftOpen, RotateCcw, Scissors, Settings, Sun, TriangleAlert, UserRound, Users, Wallet, type LucideIcon,
+  KeyRound, MessageCircle, Package, PlayCircle, PanelLeftClose, PanelLeftOpen, RotateCcw, Scissors, Settings, Sun, TriangleAlert, UserRound, Users, Wallet, type LucideIcon,
 } from 'lucide-react'
 import markUrl from '../assets/brand/mark.png'
 import { useMemo, useState, type ReactNode } from 'react'
@@ -12,6 +12,7 @@ import { formatDate, nowMinutesIstanbul, todayIstanbul } from '../domain/time'
 import type { DB } from '../application/db'
 import { httpStore, useDbSnapshot, useStore } from '../infrastructure'
 import { resetLocalCredentials } from '../infrastructure/storeHelpers'
+import { demoContactUrl, liveDemo } from '../infrastructure/storage'
 import { apiFetch, apiMode, demoMode } from '../infrastructure/api'
 import { buildSeed } from '../infrastructure/seed'
 import { Avatar, cx, Popover, useConfirm, useIsMobile, useToast } from './index'
@@ -163,6 +164,29 @@ function BranchPicker() {
   )
 }
 
+/** Canlı demo şeridi: ziyaretçiye nerede olduğunu söyler; rehber, sıfırlama ve iletişim tek dokunuşta. */
+function DemoBar({ onTour }: { onTour: () => void }) {
+  const store = useStore()
+  const confirm = useConfirm()
+  const toast = useToast()
+  const contact = demoContactUrl()
+  return (
+    <div className="demo-bar" role="note">
+      <PlayCircle className="demo-bar-ico" aria-hidden="true" />
+      <p><b>Canlı demo</b><span className="m-hide"> · Örnek salonda her şeyi deneyin; değişiklikler yalnız bu sekmede kalır.</span></p>
+      <div className="demo-bar-actions">
+        <button type="button" className="btn btn-ghost btn-sm" onClick={onTour}><Compass />Rehber</button>
+        <button type="button" className="btn btn-ghost btn-sm" aria-label="Demoyu sıfırla" title="Demoyu sıfırla" onClick={async () => {
+          if (await confirm({ title: 'Demo baştan başlasın mı?', text: 'Yaptığınız değişiklikler silinir, örnek salon ilk hâline döner.', confirm: 'Sıfırla' })) {
+            store.reset(); await resetLocalCredentials(); toast('Demo ilk hâline döndü')
+          }
+        }}><RotateCcw /><span className="m-hide">Sıfırla</span></button>
+        {contact && <a className="btn btn-primary btn-sm" href={contact} target="_blank" rel="noopener noreferrer"><MessageCircle />Bilgi al</a>}
+      </div>
+    </div>
+  )
+}
+
 function LicenseBanner() {
   const { tenant, user } = useSession()
   if (!tenant || !user || user.role === 'staff') return null
@@ -221,6 +245,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="spacer" />
           <div className="topbar-user"><UserMenu onTour={() => setTouring(true)} /></div>
         </header>
+        {liveDemo && <DemoBar onTour={() => setTouring(true)} />}
         <LicenseBanner />
         <main className="content">{children}</main>
       </div>
@@ -243,7 +268,7 @@ export function Shell({ children }: { children: ReactNode }) {
           key={mobile ? 'm' : 'd'}
           userId={user.id}
           onClose={() => setTouring(false)}
-          steps={buildTourSteps({ role: user.role, name: user.name, nav: nav.map((n) => n.to), mobileNav: mobileItems.map((n) => n.to), hasBranches: branches.length > 1, mobile })}
+          steps={buildTourSteps({ role: user.role, name: user.name, nav: nav.map((n) => n.to), mobileNav: mobileItems.map((n) => n.to), hasBranches: branches.length > 1, mobile, live: liveDemo, contactUrl: demoContactUrl() })}
         />
       )}
     </div>

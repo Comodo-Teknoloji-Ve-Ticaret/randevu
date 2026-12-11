@@ -7,4 +7,8 @@ interface ImportMetaEnv {
   readonly VITE_DEMO?: string
   /** Paylaşılan linklerin (randevu, davet) alan adı, ör. https://randevunhazir.com.tr. Boşsa sitenin kendi adresi. */
   readonly VITE_PUBLIC_URL?: string
+  /** "true" ise sitenin /demo/ adresindeki canlı demo: giriş sormadan örnek salon açılır, veri sekmeye özeldir. */
+  readonly VITE_LIVE_DEMO?: string
+  /** Canlı demodaki "Bilgi al" düğmesinin WhatsApp numarası (ülke koduyla, ör. 905xxxxxxxxx). */
+  readonly VITE_CONTACT_WA?: string
 }

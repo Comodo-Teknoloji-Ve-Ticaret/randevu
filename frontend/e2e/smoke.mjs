@@ -673,7 +673,7 @@ const suites = {
       const u2 = await page.evaluate(() => window.__opened)
       if (u2 === u1) throw new Error('aynı kişiye tekrar açıldı')
       // Yarın zaten randevu olabilir: kuyruk uzunluğu güne göre değişir, kalanları atla
-      for (let i = 0; i < 20 && !(await text()).includes('gönderildi'); i++) await clickText('Atla', '.modal button')
+      for (let i = 0; i < 80 && !(await text()).includes('gönderildi'); i++) await clickText('Atla', '.modal button')
       await expectText('gönderildi'); await clickText('Bitti', '.modal button')
       const d = await db()
       const wa = d.messages.filter((m) => m.channel === 'whatsapp' && m.kind === 'reminder').length

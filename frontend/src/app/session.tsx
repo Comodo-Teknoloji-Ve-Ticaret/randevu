@@ -6,18 +6,21 @@ import type { DB } from '../application/db'
 import { httpStore, TenantScope, useDbSnapshot } from '../infrastructure'
 import { apiFetch, apiMode, authToken, setUnauthorizedHandler } from '../infrastructure/api'
 import { canUser, type Perm } from './permissions'
+import { appStorage, liveDemo } from '../infrastructure/storage'
 
 export type ThemePref = 'light' | 'dark' | 'system'
 const KEY = 'makas:session'
+export const LIVE_DEMO_USER = 'u_t_lara_owner'
 
 interface Saved { userId: string | null; branchId: string | null; theme: ThemePref }
 
 function load(): Saved {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY) ?? '')
+    const s = JSON.parse(appStorage.getItem(KEY) ?? '')
     return { userId: s.userId ?? null, branchId: s.branchId ?? null, theme: s.theme ?? 'light' }
   } catch {
-    return { userId: null, branchId: null, theme: 'light' }
+    // Canlı demo ilk açılışta giriş sormadan örnek salonun sahibi olarak açılır (çıkış yapınca rol seçimine döner)
+    return { userId: liveDemo ? LIVE_DEMO_USER : null, branchId: null, theme: 'light' }
   }
 }
 
@@ -58,7 +61,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [saved, setSaved] = useState<Saved>(load)
 
   useEffect(() => {
-    localStorage.setItem(KEY, JSON.stringify(saved))
+    try { appStorage.setItem(KEY, JSON.stringify(saved)) } catch { /* depolama kapalı: oturum yalnız bu sayfada */ }
   }, [saved])
 
   useEffect(() => {

@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, MessageCircle, Sparkles, X } from 'lucide-react'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { markSeen, type TourStep } from './tourSteps'
 import './tour.css'
@@ -87,6 +87,17 @@ export function Tour({ steps, userId, onClose }: { steps: TourStep[]; userId: st
         <span className="tour-count">{i + 1} / {steps.length}</span>
         <h2 id="tour-title">{step.title}</h2>
         <p>{step.text}</p>
+        {step.points && (
+          <ul className="tour-points">
+            {step.points.map((x) => <li key={x}><Check aria-hidden="true" />{x}</li>)}
+          </ul>
+        )}
+        {step.benefit && <p className="tour-benefit"><Sparkles aria-hidden="true" /><span><b>Avantajı:</b> {step.benefit}</span></p>}
+        {step.cta && (
+          <a className="btn btn-primary tour-cta" href={step.cta.href} target="_blank" rel="noopener noreferrer">
+            <MessageCircle aria-hidden="true" />{step.cta.label}
+          </a>
+        )}
         <div className="tour-dots" aria-hidden="true">
           {steps.map((s, k) => <span key={s.id} className={k === i ? 'on' : k < i ? 'past' : ''} />)}
         </div>

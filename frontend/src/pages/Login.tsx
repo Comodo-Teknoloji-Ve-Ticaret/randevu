@@ -9,6 +9,7 @@ import { ROLE_LABEL } from '../app/permissions'
 import { isSuspendedLogin, useSession } from '../app/session'
 import { useDbSnapshot } from '../infrastructure'
 import { apiMode, demoMode } from '../infrastructure/api'
+import { liveDemo } from '../infrastructure/storage'
 import { DEMO_PASSWORD, demoEmail } from '../infrastructure/demoAccounts'
 import { buildSeed } from '../infrastructure/seed'
 import { Avatar, Badge, Button, Field, Input, useToast } from '../ui'
@@ -67,7 +68,9 @@ export default function Login() {
     nav(role === 'platform' ? '/platform' : '/takvim')
   }
 
-  const platform = db.users.filter((u) => u.role === 'platform')
+  // Canlı demoda ziyaretçiye yalnız açık örnek salonların rolleri gösterilir (Comodo yönetimi ve askıdaki salonlar değil)
+  const platform = liveDemo ? [] : db.users.filter((u) => u.role === 'platform')
+  const tenants = liveDemo ? db.tenants.filter((t) => tenantAccess(t, todayIstanbul()) === 'ok' && licenseStatus(t.license, todayIstanbul()).state === 'active') : db.tenants
 
   return (
     <div className="login">
@@ -99,7 +102,7 @@ export default function Login() {
               if (mail) { setEmail(mail); setPassword(''); toast('Şifreniz yenilendi. Yeni şifrenizle giriş yapın.') }
             }} />
           )}
-          {!forgot && (
+          {!forgot && !liveDemo && (
             <form className="login-form" onSubmit={submit}>
               <h2>Giriş yap</h2>
               <Field label="E-posta veya kullanıcı adı"><Input icon={Mail} type="text" autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
@@ -109,10 +112,10 @@ export default function Login() {
             </form>
           )}
           {demoMode && <>
-          <h2>ya da demo hesabıyla</h2>
-          <p className="muted">Bir rol seçin; her rol farklı yetkilerle açılır.</p>
+          <h2>{liveDemo ? 'Canlı demo' : 'ya da demo hesabıyla'}</h2>
+          <p className="muted">{liveDemo ? 'Örnek salona hangi rolle girmek istersiniz? Salon sahibi her şeyi, resepsiyon ve personel kendi yetkilerini görür.' : 'Bir rol seçin; her rol farklı yetkilerle açılır.'}</p>
 
-          {db.tenants.map((t) => (
+          {tenants.map((t) => (
             <div key={t.id} className="login-salon">
               <div className="login-salon-head">
                 <span className="login-salon-mark" style={{ background: t.logoColor }}><Scissors /></span>
@@ -150,7 +153,7 @@ export default function Login() {
 
           <p className="login-foot muted">
             <Building2 /> Online randevu sayfası:{' '}
-            {db.tenants.map((t, i) => (
+            {tenants.map((t, i) => (
               <span key={t.id}>{i > 0 && ' · '}<a href={`#/r/${t.slug}`}>{t.name}</a></span>
             ))}
           </p>

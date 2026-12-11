@@ -9,8 +9,15 @@ import { createHttpStore, type Batch, type HttpStore } from './httpStore'
 import { createLocalStore } from './localStore'
 import { buildSeed } from './seed'
 import { shiftDb } from './shift'
+import { appStorage, liveDemo } from './storage'
 
 let singleton: Store | null = null
+
+/** Canlı demoda örnek salonun lisansı 1 yıllık: ziyaretçi "lisansınız bitiyor" uyarısı görmesin. */
+export function liveDemoSeed(db: DB, today: string, live = liveDemo): DB {
+  if (!live) return db
+  return { ...db, tenants: db.tenants.map((t) => (t.id === 't_lara' ? { ...t, license: { start: today, days: 365, billing: 'yearly' as const } } : t)) }
+}
 const errorListeners = new Set<(message: string) => void>()
 
 /** Sunucu bir değişikliği reddettiğinde (ekran eski hâline döner) mesajı dinleyenlere iletir. */
@@ -39,7 +46,7 @@ export function getStore(): Store {
     return singleton
   }
   const today = todayIstanbul()
-  const store = createLocalStore('makas:v1', localStorage, () => buildSeed(today, nowMinutesIstanbul()), today)
+  const store = createLocalStore('makas:v1', appStorage, () => liveDemoSeed(buildSeed(today, nowMinutesIstanbul()), today), today)
   const db = store.read()
   if (db.seededFor && db.seededFor < today) {
     const weeks = Math.floor(diffDays(today, db.seededFor) / 7)

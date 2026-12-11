@@ -1,4 +1,6 @@
 /** Sunucu adresi (VITE_API_URL). Boşsa uygulama tarayıcıda demo modunda (localStorage) çalışır. */
+import { appStorage } from './storage'
+
 export const API_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '')
 export const apiMode = API_URL !== ''
 export const demoMode = !apiMode || import.meta.env.VITE_DEMO === 'true'
@@ -7,13 +9,13 @@ const TOKEN_KEY = 'rh:token'
 
 export const authToken = {
   get(): string | null {
-    try { return localStorage.getItem(TOKEN_KEY) } catch { return null }
+    try { return appStorage.getItem(TOKEN_KEY) } catch { return null }
   },
   set(t: string) {
-    try { localStorage.setItem(TOKEN_KEY, t) } catch { /* özel pencere: oturum bu sekmede kalır */ }
+    try { appStorage.setItem(TOKEN_KEY, t) } catch { /* özel pencere: oturum bu sekmede kalır */ }
   },
   clear() {
-    try { localStorage.removeItem(TOKEN_KEY) } catch { /* yok say */ }
+    try { appStorage.removeItem(TOKEN_KEY) } catch { /* yok say */ }
   },
 }
 

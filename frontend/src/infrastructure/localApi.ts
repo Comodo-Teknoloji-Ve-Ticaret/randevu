@@ -4,6 +4,7 @@
  * (AuthService, AccountService, PasswordService). Giriş bilgileri yalnız bu tarayıcıda, ayrı bir anahtarda tutulur;
  * şifreler tuzlu SHA-256 özetidir. Kod sıfırlama e-postası gönderilemediği için kod yanıtta döner (demoCode).
  */
+import { appStorage } from './storage'
 import type { Store } from '../application/db'
 import { platformService, tenantAccess } from '../application/platformService'
 import { normalizePhone } from '../domain/phone'
@@ -55,7 +56,7 @@ function validPassword(p: unknown) {
   if (typeof p !== 'string' || p.length < 8) fail(400, 'Şifre en az 8 karakter olmalı.')
 }
 
-export function createLocalApi(store: Store, storage: Storage = localStorage, now: () => number = Date.now) {
+export function createLocalApi(store: Store, storage: Storage = appStorage, now: () => number = Date.now) {
   /** İlk açılışta (ya da demo sıfırlanınca) mevcut her kullanıcıya demo giriş bilgisi verilir: sunucudaki demo ile aynı. */
   async function seed(): Promise<CredDb> {
     const db: CredDb = { creds: {}, resets: {} }

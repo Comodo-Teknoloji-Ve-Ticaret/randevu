@@ -58,10 +58,13 @@ if (!args.has('--testsiz')) {
 }
 
 // ── Derleme ────────────────────────────────────────────────────────────────
-step('Derleniyor: panel, tanıtım sitesi, backend')
+step('Derleniyor: panel, canlı demo, tanıtım sitesi, backend')
 rmSync(OUT, { recursive: true, force: true })
 const siteOut = join(OUT, 'site'), apiOut = join(OUT, 'api')
 run('npx', ['vite', 'build', '--outDir', join(siteOut, 'panel'), '--emptyOutDir'], { cwd: FRONT, quiet: true, env: { ...process.env, VITE_API_URL: SITE, VITE_PUBLIC_URL: PUBLIC, VITE_DEMO: '' } })
+// Canlı demo (/demo/): aynı panel, sunucusuz; örnek salon tarayıcı sekmesinde çalışır, gerçek veriye dokunmaz
+const siteCfg = JSON.parse(readFileSync(join(ROOT, 'site', 'site.config.json'), 'utf8'))
+run('npx', ['vite', 'build', '--outDir', join(siteOut, 'demo'), '--emptyOutDir'], { cwd: FRONT, quiet: true, env: { ...process.env, VITE_API_URL: '', VITE_PUBLIC_URL: '', VITE_DEMO: 'true', VITE_LIVE_DEMO: 'true', VITE_CONTACT_WA: String(siteCfg.whatsapp ?? '') } })
 run('node', [join(ROOT, 'site', 'build.mjs')], { cwd: join(ROOT, 'site'), quiet: true })
 copyDir(join(ROOT, 'site', 'dist'), siteOut)
 mkdirSync(join(siteOut, 'tanitim'), { recursive: true })

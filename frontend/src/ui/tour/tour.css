@@ -26,6 +26,15 @@
 .tour-dots span.on { width: 18px; background: var(--accent); }
 .tour-actions { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
 .tour-actions .btn svg { width: 15px; height: 15px; }
+/* Avantajlar: karşılamada madde madde özet, her bölümde tek satırlık kazanç */
+.tour-points { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.tour-points li { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; line-height: 1.45; }
+.tour-points svg { flex: none; width: 16px; height: 16px; margin-top: 2px; padding: 2px; border-radius: 6px; color: var(--success); background: var(--success-soft); box-sizing: content-box; }
+.tour-card p.tour-benefit { display: flex; gap: 8px; align-items: flex-start; color: var(--text); background: var(--accent-soft); border-radius: 12px; padding: 9px 11px; font-size: 13px; }
+.tour-benefit svg { flex: none; width: 15px; height: 15px; margin-top: 2px; color: var(--accent); }
+.tour-benefit b { color: var(--accent); }
+.tour-cta { justify-content: center; gap: 8px; margin-top: 4px; text-decoration: none; }
+.tour-cta svg { width: 17px; height: 17px; }
 @keyframes tour-pop { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
 @keyframes tour-fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tour-spot, .tour-card, .tour-block.dim { transition: none; animation: none; } }

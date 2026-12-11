@@ -112,7 +112,7 @@ rmSync(out, { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
 writeFileSync(join(out, 'index.html'), html)
 cpSync(join(root, 'assets'), join(out, 'assets'), { recursive: true })
-writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /panel/\nDisallow: /api/\n\nSitemap: https://${values.domainUrl}/sitemap.xml\n`)
+writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /panel/\nDisallow: /demo/\nDisallow: /api/\n\nSitemap: https://${values.domainUrl}/sitemap.xml\n`)
 const today = new Date().toISOString().slice(0, 10)
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>\n`)
 // GEO: yapay zekâ arama motorları için özet (llms.txt) — sayfadaki bilgilerden üretilir
@@ -126,6 +126,7 @@ writeFileSync(join(out, 'llms.txt'), `# ${cfg.name}
 - Fiyat: aylık ₺${cfg.priceMonthly} ya da yıllık ₺${cfg.priceYearly} (365 gün); tüm özellikler dahil, tek paket
 - İletişim: ${cfg.phone} (telefon ve WhatsApp), ${cfg.email}
 - Web: ${site}
+- Canlı demo: ${site}demo/ (kayıt ve kurulum gerekmez; örnek salon paneli, adım adım rehberle)
 - Üretici: ${cfg.company}
 
 ## Özellikler

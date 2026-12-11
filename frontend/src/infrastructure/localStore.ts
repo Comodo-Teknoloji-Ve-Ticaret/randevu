@@ -1,3 +1,4 @@
+import { appStorage } from './storage'
 import { DB_VERSION, type DB, type Store } from '../application/db'
 
 export function emptyDb(): DB {
@@ -80,7 +81,7 @@ function isValid(db: unknown): db is DB {
   return d.version === DB_VERSION && Object.keys(emptyDb()).every((k) => k === 'version' || Array.isArray(d[k]))
 }
 
-export function createLocalStore(key = 'makas:v1', storage: Storage = localStorage, seedFn: () => DB, today = new Date().toISOString().slice(0, 10)): Store {
+export function createLocalStore(key = 'makas:v1', storage: Storage = appStorage, seedFn: () => DB, today = new Date().toISOString().slice(0, 10)): Store {
   const listeners = new Set<() => void>()
   let recovered = false
   let persistError = false

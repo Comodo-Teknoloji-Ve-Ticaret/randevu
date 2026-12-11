@@ -1,4 +1,7 @@
+import { formatTRY } from '../../domain/money'
+import { PLAN } from '../../domain/plan'
 import type { Role } from '../../domain/types'
+import { appStorage } from '../../infrastructure/storage'
 
 export interface TourStep {
   id: string
@@ -6,6 +9,12 @@ export interface TourStep {
   text: string
   /** Vurgulanacak öğenin seçicisi; yoksa adım ekranın ortasında gösterilir. */
   target?: string
+  /** Bu bölümün salona kazandırdığı (kısa, "Avantaj" satırı olarak gösterilir). */
+  benefit?: string
+  /** Madde madde gösterilen avantaj özeti (karşılama adımı). */
+  points?: string[]
+  /** Kartta öne çıkan bağlantı düğmesi (canlı demonun son adımı: WhatsApp). */
+  cta?: { label: string; href: string }
 }
 
 export interface TourInput {
@@ -17,7 +26,32 @@ export interface TourInput {
   mobileNav: string[]
   hasBranches: boolean
   mobile: boolean
+  /** Sitedeki canlı demo (/demo/): örnek salon tanıtılır, sonda iletişim çağrısı yapılır. */
+  live?: boolean
+  /** Canlı demonun son adımındaki WhatsApp bağlantısı. */
+  contactUrl?: string
 }
+
+const BENEFITS: Record<string, string> = {
+  '/takvim': 'Çakışan randevu ve karışan defter yok; her personelin günü tek bakışta.',
+  '/musteriler': 'Müşteriyi tanıyarak karşılarsınız: son işlemi, boya formülü ve borcu hazır.',
+  '/kasa': 'Gün sonu hesabı kendiliğinden çıkar; nakit, kart ve veresiye ayrı ayrı görünür.',
+  '/hizmetler': 'Fiyatı tek yerden değiştirirsiniz; online randevu sayfanız anında güncellenir.',
+  '/personel': 'Primler elle hesaplanmaz; kimin ne kadar iş yaptığı net görünür.',
+  '/stok': 'Ürün bitmeden haberiniz olur; satış ve salon içi kullanım kayıt altında.',
+  '/paketler': 'Peşin satılan seanslar unutulmaz, kalan seans tartışması çıkmaz.',
+  '/mesajlar': 'Hatırlatmaları tek tek yazmazsınız; randevusunu unutan müşteri azalır.',
+  '/raporlar': 'Hangi hizmetin, personelin ve günün kazandırdığını görür, kararı veriye göre verirsiniz.',
+  '/primlerim': 'Hak ettiğiniz prim her an şeffaf; ay sonu hesap sorusu kalmaz.',
+  '/ayarlar': 'Bağlantınızı Instagram, Google ve WhatsApp\'a koyun; randevular siz uyurken de gelsin.',
+}
+
+const POINTS = [
+  'Müşterileriniz 7/24 online randevu alır; telefon trafiği azalır.',
+  'WhatsApp hatırlatmasıyla randevusunu unutan müşteri azalır.',
+  'Takvim, müşteri, kasa, prim, stok ve paketler tek panelde.',
+  'Telefon, tablet ve bilgisayarda çalışır; kurulum gerekmez.',
+]
 
 const PAGES: Record<string, { title: string; text: string }> = {
   '/takvim': {
@@ -70,17 +104,26 @@ const PAGES: Record<string, { title: string; text: string }> = {
   },
 }
 
-export function buildTourSteps({ role, name, nav, mobileNav, hasBranches, mobile }: TourInput): TourStep[] {
+export function buildTourSteps({ role, name, nav, mobileNav, hasBranches, mobile, live = false, contactUrl }: TourInput): TourStep[] {
   const first = name.split(' ')[0]
-  const steps: TourStep[] = [{
+  const salon = role !== 'platform'
+  const steps: TourStep[] = [live ? {
+    id: 'welcome',
+    title: 'RandevunHazır canlı demosuna hoş geldiniz!',
+    text: 'Bu, örnek verilerle dolu gerçek bir salon paneli. Her şeye dokunabilirsiniz; yaptığınız değişiklikler yalnız bu sekmede kalır. Kısa rehberde bölümleri ve salonunuza ne kazandırdıklarını gösterelim.',
+    points: POINTS,
+  } : {
     id: 'welcome',
     title: `Hoş geldiniz, ${first}!`,
     text: 'RandevunHazır\'da nereden ne yapılacağını kısaca gösterelim. "İleri" ile ilerleyin; istediğiniz an "Atla" diyebilirsiniz. Bu tanıtımı sonra kullanıcı menünüzden yeniden açabilirsiniz.',
+    ...(salon ? { points: POINTS } : {}),
   }]
   for (const path of nav) {
     const page = PAGES[path]
     if (!page) continue
-    if (!mobile) { steps.push({ id: path, ...page, target: `.sidebar [data-tour="${path}"]` }); continue }
+    const benefit = salon ? BENEFITS[path] : undefined
+    const extra = benefit ? { benefit } : {}
+    if (!mobile) { steps.push({ id: path, ...page, ...extra, target: `.sidebar [data-tour="${path}"]` }); continue }
     const direct = mobileNav.includes(path)
     const text = path === '/takvim'
       ? 'Günlük takviminiz; üstteki şeritten personel seçin. Randevu eklemek için + düğmesine ya da boş bir saate dokunun; randevuyu açmak için üzerine dokunun. Taşımak için randevuya basılı tutup sürükleyin.'
@@ -89,6 +132,7 @@ export function buildTourSteps({ role, name, nav, mobileNav, hasBranches, mobile
       id: path,
       title: page.title,
       text: direct ? text : `${text} Telefonda bu sayfa alttaki "Daha fazla" menüsünde.`,
+      ...extra,
       target: `.bottom-nav [data-tour="${direct ? path : '/daha'}"]`,
     })
   }
@@ -104,6 +148,15 @@ export function buildTourSteps({ role, name, nav, mobileNav, hasBranches, mobile
     text: 'Görünüm (Ferah / Gece), şifre değiştirme ve çıkış burada. Bu tanıtımı da buradan yeniden başlatabilirsiniz.',
     target: mobile ? '.topbar-user .user-btn' : '.sidebar .user-btn',
   })
+  if (live) {
+    steps.push({
+      id: 'done',
+      title: 'Kendi salonunuz için hazır mısınız?',
+      text: `Gördüğünüz her şey kendi salonunuzla kurulur: hizmetleriniz, personeliniz ve online randevu bağlantınız. Tüm özellikler dahil aylık ${formatTRY(PLAN.monthly)} ya da yıllık ${formatTRY(PLAN.yearly)}. Demoyu gezmeye devam edebilir ya da bize yazabilirsiniz.`,
+      ...(contactUrl ? { cta: { label: 'WhatsApp\'tan bilgi al', href: contactUrl } } : {}),
+    })
+    return steps
+  }
   steps.push({
     id: 'done',
     title: 'Hazırsınız!',
@@ -121,8 +174,8 @@ const DONE_PREFIX = 'rh:tour:'
 const OFF_KEY = 'rh:tour-off'
 
 export function tourSeen(userId: string): boolean {
-  try { return localStorage.getItem(OFF_KEY) === '1' || localStorage.getItem(DONE_PREFIX + userId) === 'done' } catch { return true }
+  try { return localStorage.getItem(OFF_KEY) === '1' || appStorage.getItem(DONE_PREFIX + userId) === 'done' } catch { return true }
 }
 export function markSeen(userId: string) {
-  try { localStorage.setItem(DONE_PREFIX + userId, 'done') } catch { /* tarayıcı depolaması kapalıysa tur yalnız bu oturumda kapanır */ }
+  try { appStorage.setItem(DONE_PREFIX + userId, 'done') } catch { /* tarayıcı depolaması kapalıysa tur yalnız bu oturumda kapanır */ }
 }

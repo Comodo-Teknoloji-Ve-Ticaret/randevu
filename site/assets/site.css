@@ -104,6 +104,9 @@ h2 { font-size: clamp(30px, 3.8vw, 44px); font-weight: 800; color: var(--ink); }
 .lead { margin-top: 24px; font-size: 18.5px; color: var(--muted); max-width: 580px; }
 .lead b { color: var(--ink); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.hero-note { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.price-demo { display: block; text-align: center; margin-top: 12px; font-weight: 700; color: var(--brand-700); text-decoration: none; }
+.price-demo:hover { text-decoration: underline; }
 .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line-2); max-width: 600px; }
 .hero-stats b { display: block; font-size: 23px; font-weight: 800; letter-spacing: -0.02em; }
 .hero-stats span { font-size: 14px; color: var(--muted); }

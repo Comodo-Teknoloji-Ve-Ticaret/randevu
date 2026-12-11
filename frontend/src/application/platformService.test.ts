@@ -19,6 +19,7 @@ describe('platformService', () => {
     const r = setup()
     expect(platformService(r.store).createSalon({ name: 'X', slug: 'api', ownerName: 'A', branchName: 'M' })).toEqual({ ok: false, error: 'slug_taken' })
     expect(platformService(r.store).slugTaken('assets')).toBe(true)
+    expect(platformService(r.store).slugTaken('demo')).toBe(true) // sitenin canlı demosu (/demo/)
   })
   it('rejects a slug that is already used', () => {
     const r = setup() // slug 'test'

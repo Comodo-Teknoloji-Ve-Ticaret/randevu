@@ -1,7 +1,7 @@
 /** Salon randevu linkleri ve davet mesajı. */
 
 /** Kısa link alanadi/<ad> biçiminde olduğu için sitenin kendi yollarıyla çakışan adlar salona verilmez. */
-const RESERVED = new Set(['api', 'panel', 'tanitim', 'assets', 'r', 'davet', 'giris', 'admin', 'www', 'static', 'index', 'favicon', 'robots', 'sitemap'])
+const RESERVED = new Set(['api', 'panel', 'demo', 'tanitim', 'assets', 'r', 'davet', 'giris', 'admin', 'www', 'static', 'index', 'favicon', 'robots', 'sitemap'])
 
 export const isReservedSlug = (slug: string) => RESERVED.has(slug)
 
