@@ -28,3 +28,16 @@ describe('canlı demo', () => {
     expect(decodeURIComponent(url.split('text=')[1])).toMatch(/canlı demo/)
   })
 })
+
+describe('ölçüm', () => {
+  it('GTM yüklüyse olayı dataLayer\'a ekler, yoksa hata vermez', async () => {
+    const { track } = await import('./storage')
+    const g = globalThis as unknown as { dataLayer?: unknown[] }
+    delete g.dataLayer
+    expect(() => track('whatsapp_click', 'demo-serit')).not.toThrow()
+    g.dataLayer = []
+    track('whatsapp_click', 'demo-serit')
+    expect(g.dataLayer).toEqual([{ event: 'whatsapp_click', cta_location: 'demo-serit', page_path: '' }])
+    delete g.dataLayer
+  })
+})

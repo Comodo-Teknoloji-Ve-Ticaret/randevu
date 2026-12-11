@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {{gtmHead}}
+  <title>{{lpTitle}}</title>
+  <meta name="description" content="{{lpDescription}}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#134a41" />
+  <link rel="icon" href="/assets/brand/favicon-64.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+  <link rel="canonical" href="{{lpUrl}}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="{{name}}" />
+  <meta property="og:url" content="{{lpUrl}}" />
+  <meta property="og:title" content="{{lpTitle}}" />
+  <meta property="og:description" content="{{lpDescription}}" />
+  <meta property="og:image" content="https://{{domainUrl}}/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{lpTitle}}" />
+  <meta name="twitter:description" content="{{lpDescription}}" />
+  <meta name="twitter:image" content="https://{{domainUrl}}/assets/og.png" />
+  <link rel="preload" href="/assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <!--JSONLD-->
+  <script>document.documentElement.className += ' js'</script>
+</head>
+<body class="lp">
+  {{gtmBody}}
+  {{icons}}
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="/" aria-label="{{name}} ana sayfa"><img class="brand-logo" src="/assets/brand/logo.png" alt="{{name}}" width="520" height="120" /></a>
+      <nav class="nav" aria-label="Site">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#fiyat">Fiyat</a>
+        <a href="#sss">SSS</a>
+        <a href="/demo/">Canlı demo</a>
+      </nav>
+      <div class="top-actions">
+        <a class="phone-pill" href="{{telHref}}"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg>{{phone}}</a>
+        <a class="btn btn-line" href="/panel/#/giris">Salon girişi</a>
+        <a class="btn btn-wa" href="{{lpWa}}" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mnav" aria-label="Menüyü aç"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+    <nav class="mnav" id="mnav" aria-label="Menü">
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#fiyat">Fiyat</a>
+      <a href="#sss">Sık sorulanlar</a>
+      <a href="/demo/">Canlı demo</a>
+      <a href="/">Ana sayfa</a>
+      <a href="/panel/#/giris">Salon girişi</a>
+      <a class="btn btn-dark btn-block" href="{{telHref}}"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg>{{phone}}</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero lp-hero" data-loc="hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a><span aria-hidden="true">›</span><span aria-current="page">{{lpLabel}}</span></nav>
+        <div class="hero-in">
+          <div>
+            <span class="eyebrow">{{lpEyebrow}}</span>
+            <h1>{{lpH1}} <span>{{lpH1Accent}}</span></h1>
+            <p class="lead">{{lpLead}}</p>
+            <div class="hero-cta">
+              <a class="btn btn-dark btn-lg" href="/demo/">Canlı demoyu deneyin <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-wa btn-lg" href="{{lpWa}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp'tan bilgi alın</a>
+            </div>
+            <ul class="trust">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Kayıt olmadan demo</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Kurulum yok</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Aylık ₺{{priceMonthly}}, tüm özellikler</li>
+            </ul>
+          </div>
+          <div class="lp-shot">
+            <div class="phone"><div class="screen"><img src="/assets/shots/{{lpShot}}.webp" alt="{{lpShotAlt}}" width="390" height="844" fetchpriority="high" /></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-tight" data-loc="sorunlar">
+      <div class="wrap">
+        <div class="head center"><div><span class="eyebrow">Tanıdık geldi mi?</span><h2>Salonda en çok vakit kaybettiren üç iş</h2></div></div>
+        <div class="pains">
+          {{lpPains}}
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="ozellikler">
+      <div class="wrap">
+        <div class="head"><div><span class="eyebrow">Özellikler</span><h2>İhtiyacınız olan her şey, tek panelde</h2></div><p>Bilgisayar, tablet ve telefondan; kurulum ve uygulama indirmeden.</p></div>
+        <div class="cards">
+          {{lpFeatures}}
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-tight" data-loc="demo-bant">
+      <div class="wrap">
+        <div class="demo-band">
+          <div>
+            <span class="eyebrow">Canlı demo</span>
+            <h2>Satın almadan önce kendiniz deneyin</h2>
+            <p>Örnek verilerle dolu bir salon paneli kayıt olmadan açılır. Rehber her bölümü ve size ne kazandırdığını adım adım anlatır.</p>
+          </div>
+          <a class="btn btn-white btn-lg" href="/demo/">Demoyu açın <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="nasil">
+      <div class="wrap">
+        <div class="head center"><div><span class="eyebrow">3 adımda başlayın</span><h2>Aynı gün online randevuya geçin</h2></div></div>
+        <ol class="steps">
+          <li><span class="n">1</span><h3>Bize yazın</h3><p>WhatsApp'tan ya da telefonla ulaşın; salonunuzu birlikte konuşalım.</p></li>
+          <li><span class="n">2</span><h3>Birlikte kuralım</h3><p>Hizmet, personel, fiyat ve çalışma saatlerinizi tanımlıyoruz.</p></li>
+          <li><span class="n">3</span><h3>Bağlantınızı paylaşın</h3><p>Instagram'a, Google'a ve QR afişe ekleyin; randevular gelmeye başlasın.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec sec-tight" id="fiyat">
+      <div class="wrap">
+        <div class="lp-price">
+          <div>
+            <span class="eyebrow">Fiyat</span>
+            <h2>Tek paket, tüm özellikler</h2>
+            <p>Personel ya da randevu sayısına göre ek ücret yok. Kurulumda yardım ve destek dahil.</p>
+          </div>
+          <div class="lp-price-box">
+            <div><small>Aylık</small><b>₺{{priceMonthly}}<i>/ay</i></b></div>
+            <div><small>Yıllık · %{{yearlySavingPct}} tasarruf</small><b>₺{{priceYearly}}<i>/yıl</i></b><span>Ayda ₺{{yearlyPerMonth}}'ye denk gelir</span></div>
+            <a class="btn btn-wa btn-lg btn-block" href="{{lpWa}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Teklif ve kurulum için yazın</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="sss">
+      <div class="wrap">
+        <div class="head center"><div><span class="eyebrow">Sık sorulan sorular</span><h2>{{lpLabel}} hakkında</h2></div></div>
+        <div class="faq">
+          {{lpFaq}}
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-tight" data-loc="iletisim">
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <span class="eyebrow">İletişim</span>
+            <h2>Salonunuza uygun kurulumu birlikte yapalım</h2>
+            <p>Sorularınızı hemen yanıtlayalım; isterseniz ekran paylaşarak birlikte gezelim.</p>
+            <a class="cta-line" href="{{telHref}}"><small>Kurulum ve destek hattı</small><b>{{phone}}</b></a>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-wa btn-lg" href="{{lpWa}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp'tan yazın</a>
+            <a class="btn btn-white btn-lg" href="{{telHref}}"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg>Hemen arayın</a>
+            <a class="btn btn-ghost-dark btn-lg" href="/demo/">Canlı demoyu deneyin <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-tight" data-loc="diger-cozumler">
+      <div class="wrap">
+        <h2 class="related-title">Diğer çözümler</h2>
+        <div class="related">{{lpRelated}}</div>
+      </div>
+    </section>
+  </main>
+
+  {{footer}}
+  {{mobileCta}}
+  {{siteJs}}
+</body>
+</html>

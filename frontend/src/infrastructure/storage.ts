@@ -6,6 +6,13 @@ export const liveDemo = import.meta.env.VITE_LIVE_DEMO === 'true'
 
 /** Canlı demoda salonla iletişim (WhatsApp numarası, ülke koduyla: 905…); boşsa düğme gösterilmez. */
 export const contactWhatsApp = (import.meta.env.VITE_CONTACT_WA ?? '').replace(/\D/g, '')
+/** Sitenin ölçüm katmanına (Google Etiket Yöneticisi) olay bildirir; GTM yoksa sessizce yok sayılır. */
+export function track(event: string, location: string) {
+  const w = globalThis as unknown as { dataLayer?: unknown[]; location?: { pathname: string } }
+  if (!Array.isArray(w.dataLayer)) return
+  w.dataLayer.push({ event, cta_location: location, page_path: w.location?.pathname ?? '' })
+}
+
 export const DEMO_CONTACT_TEXT = 'Merhaba, RandevunHazır canlı demosunu inceledim; salonum için bilgi almak istiyorum.'
 export const demoContactUrl = (wa = contactWhatsApp): string | undefined =>
   wa ? `https://wa.me/${wa}?text=${encodeURIComponent(DEMO_CONTACT_TEXT)}` : undefined

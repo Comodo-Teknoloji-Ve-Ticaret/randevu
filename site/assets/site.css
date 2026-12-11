@@ -312,7 +312,7 @@ h2 { font-size: clamp(30px, 3.8vw, 44px); font-weight: 800; color: var(--ink); }
 /* Alt bilgi */
 .foot { padding: 56px 0 40px; border-top: 1px solid var(--line); margin-top: 84px; }
 .foot-in { display: grid; gap: 30px; }
-@media (min-width: 860px) { .foot-in { grid-template-columns: 1.5fr 1fr 1fr; } }
+@media (min-width: 860px) { .foot-in { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
 .foot .brand-logo { height: 40px; }
 .foot p { color: var(--muted); margin-top: 14px; max-width: 380px; }
 .foot h3 { font-size: 15px; margin-bottom: 14px; }
@@ -330,3 +330,55 @@ h2 { font-size: clamp(30px, 3.8vw, 44px); font-weight: 800; color: var(--ink); }
   .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .4s ease, transform .45s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 60ms); }
   .js .reveal.in { opacity: 1; transform: none; }
 }
+
+/* ---------- Açılış sayfaları (/kuafor-randevu-programi/ …) ---------- */
+.lp-hero { padding-top: 28px; }
+.lp-hero h1 { font-size: clamp(34px, 4.6vw, 54px); }
+@media (min-width: 560px) { .lp-hero .hero-cta .btn-lg { padding: 0 20px; font-size: 16px; } }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--muted); margin-bottom: 26px; }
+.crumbs a { color: var(--brand-700); text-decoration: none; font-weight: 600; }
+.crumbs a:hover { text-decoration: underline; }
+.trust { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+.trust li { display: flex; align-items: center; gap: 7px; }
+.trust .ic { width: 17px; height: 17px; color: var(--brand-700); stroke-width: 2.6; }
+.lp-shot { display: flex; justify-content: center; }
+.lp-shot .phone { width: min(300px, 78vw); }
+.lp-shot .screen img { display: block; width: 100%; height: auto; }
+.pains { display: grid; gap: 16px; }
+@media (min-width: 900px) { .pains { grid-template-columns: repeat(3, 1fr); gap: 22px; } }
+.pain { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+.pain .q { display: inline-block; font-size: 13px; font-weight: 800; color: #b4532a; background: #fbeee6; border-radius: 8px; padding: 3px 10px; }
+.pain h3 { font-size: 19px; margin: 14px 0 8px; }
+.pain p { color: var(--muted); font-size: 15.5px; }
+.pain p::before { content: '→ '; color: var(--brand-700); font-weight: 800; }
+.demo-band { display: grid; gap: 22px; align-items: center; background: linear-gradient(120deg, var(--brand-800), var(--brand-900)); color: #fff; border-radius: 26px; padding: 34px 28px; }
+.demo-band .eyebrow { color: #6fd1b4; }
+.demo-band h2 { color: #fff; font-size: clamp(26px, 3vw, 36px); }
+.demo-band p { color: var(--on-dark-2); margin-top: 10px; max-width: 620px; }
+@media (min-width: 900px) { .demo-band { grid-template-columns: 1fr auto; padding: 44px 48px; } }
+.lp-price { display: grid; gap: 26px; align-items: center; }
+@media (min-width: 900px) { .lp-price { grid-template-columns: 1fr 440px; gap: 56px; } }
+.lp-price p { color: var(--muted); font-size: 17px; margin-top: 14px; }
+.lp-price-box { background: var(--surface); border: 2px solid var(--brand-800); border-radius: 24px; padding: 26px; display: grid; gap: 18px; box-shadow: var(--shadow-lg); }
+.lp-price-box small { display: block; color: var(--brand-700); font-weight: 800; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.lp-price-box b { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
+.lp-price-box b i { font-style: normal; font-size: 16px; color: var(--muted); font-weight: 600; margin-left: 4px; }
+.lp-price-box span { display: block; color: var(--muted); font-size: 14.5px; }
+.lp-price-box > div + div { border-top: 1px solid var(--line); padding-top: 16px; }
+.related-title { font-size: 22px; margin-bottom: 16px; }
+.related { display: grid; gap: 12px; }
+@media (min-width: 720px) { .related { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
+.related a { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; font-weight: 700; color: var(--ink); text-decoration: none; transition: border-color .2s; }
+.related a:hover { border-color: var(--brand-700); }
+.related .ic { width: 18px; height: 18px; color: var(--brand-700); flex: none; }
+
+/* Telefonda sabit çağrı çubuğu: Demo + WhatsApp her an bir dokunuş uzakta */
+.mcta { display: none; }
+@media (max-width: 759px) {
+  .mcta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(246, 245, 241, .96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .25s; }
+  .mcta.on { transform: none; }
+  .mcta .btn { min-height: 48px; padding: 0 12px; font-size: 15px; }
+  .has-mcta .wa-float { display: none; }
+  .has-mcta .foot { padding-bottom: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { .mcta { transition: none; } }

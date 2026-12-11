@@ -1,6 +1,7 @@
 import { Check, ChevronLeft, ChevronRight, MessageCircle, Sparkles, X } from 'lucide-react'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { markSeen, type TourStep } from './tourSteps'
+import { track } from '../../infrastructure/storage'
 import './tour.css'
 
 interface Box { top: number; left: number; width: number; height: number }
@@ -94,7 +95,7 @@ export function Tour({ steps, userId, onClose }: { steps: TourStep[]; userId: st
         )}
         {step.benefit && <p className="tour-benefit"><Sparkles aria-hidden="true" /><span><b>Avantajı:</b> {step.benefit}</span></p>}
         {step.cta && (
-          <a className="btn btn-primary tour-cta" href={step.cta.href} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-primary tour-cta" href={step.cta.href} target="_blank" rel="noopener noreferrer" onClick={() => track('whatsapp_click', 'demo-rehber')}>
             <MessageCircle aria-hidden="true" />{step.cta.label}
           </a>
         )}

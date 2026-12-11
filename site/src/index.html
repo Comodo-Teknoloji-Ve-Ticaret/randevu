@@ -100,7 +100,7 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" data-loc="hero">
       <div class="wrap hero-in">
         <div>
           <span class="eyebrow">Salonlar için randevu ve yönetim yazılımı</span>
@@ -213,6 +213,13 @@
             <a class="sector" href="{{waNumber}}?text=Merhaba%2C%20diyetisyen%20ofisim%20i%C3%A7in%20RandevunHaz%C4%B1r%20online%20randevu%20sistemi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="background-image:url(assets/sektor/diyet.webp)"><small>Online randevu</small><b>Diyetisyen</b><span class="sector-go">WhatsApp'tan bilgi al →</span></a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="sec sec-tight" id="cozumler">
+      <div class="wrap">
+        <h2 class="related-title">Salonunuza göre çözümler</h2>
+        <div class="related">{{solutions}}</div>
       </div>
     </section>
 
@@ -339,7 +346,7 @@
       </div>
     </section>
 
-    <section class="sec sec-tight">
+    <section class="sec sec-tight" data-loc="iletisim">
       <div class="wrap">
         <div class="cta">
           <div>
@@ -358,40 +365,8 @@
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="wrap">
-      <div class="foot-in">
-        <div>
-          <img class="brand-logo" src="assets/brand/logo.png" alt="{{name}}" width="520" height="120" loading="lazy" />
-          <p>Kuaför, berber ve güzellik salonları için online randevu, kasa ve müşteri yönetimi.</p>
-        </div>
-        <div>
-          <h3>Ürün</h3>
-          <ul><li><a href="#nedir">{{name}} nedir?</a></li><li><a href="#karsilastirma">Karşılaştırma</a></li><li><a href="#ozellikler">Özellikler</a></li><li><a href="#sektorler">Sektörler</a></li><li><a href="#fiyat">Fiyat</a></li><li><a href="#sss">Sık sorulanlar</a></li></ul>
-        </div>
-        <div>
-          <h3>İletişim</h3>
-          <ul><li><a href="{{telHref}}">{{phone}}</a></li><li><a href="{{wa}}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="{{mailHref}}">{{email}}</a></li><li><a href="demo/">Canlı demo</a></li><li><a href="panel/#/giris">Salon girişi</a></li></ul>
-        </div>
-      </div>
-      <p class="foot-bottom">© {{year}} {{company}}. Tüm hakları saklıdır.</p>
-    </div>
-  </footer>
-
-  <a class="wa-float" href="{{wa}}" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></a>
-
-  <script>
-    (function () {
-      var top = document.querySelector('.top'), btn = top.querySelector('.menu-btn');
-      btn.addEventListener('click', function () { var o = top.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); btn.setAttribute('aria-label', o ? 'Menüyü kapat' : 'Menüyü aç'); });
-      top.querySelectorAll('.mnav a').forEach(function (a) { a.addEventListener('click', function () { top.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
-    })();
-    (function () {
-      var els = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.1 });
-      els.forEach(function (e) { io.observe(e); });
-    })();
-  </script>
+  {{footer}}
+  {{mobileCta}}
+  {{siteJs}}
 </body>
 </html>

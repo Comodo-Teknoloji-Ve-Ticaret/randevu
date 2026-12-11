@@ -65,6 +65,12 @@ run('npx', ['vite', 'build', '--outDir', join(siteOut, 'panel'), '--emptyOutDir'
 // Canlı demo (/demo/): aynı panel, sunucusuz; örnek salon tarayıcı sekmesinde çalışır, gerçek veriye dokunmaz
 const siteCfg = JSON.parse(readFileSync(join(ROOT, 'site', 'site.config.json'), 'utf8'))
 run('npx', ['vite', 'build', '--outDir', join(siteOut, 'demo'), '--emptyOutDir'], { cwd: FRONT, quiet: true, env: { ...process.env, VITE_API_URL: '', VITE_PUBLIC_URL: '', VITE_DEMO: 'true', VITE_LIVE_DEMO: 'true', VITE_CONTACT_WA: String(siteCfg.whatsapp ?? '') } })
+// Demo da sitenin Etiket Yöneticisi'ni yükler: "demo açıldı" ve demodaki WhatsApp tıklamaları Google Ads'e dönüşüm olarak gider
+if (/^GTM-[A-Z0-9]+$/.test(siteCfg.gtmId ?? '')) {
+  const demoHtml = join(siteOut, 'demo', 'index.html')
+  const gtmSnippet = `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${siteCfg.gtmId}');</script>`
+  writeFileSync(demoHtml, readFileSync(demoHtml, 'utf8').replace('<head>', '<head>\n    ' + gtmSnippet))
+}
 run('node', [join(ROOT, 'site', 'build.mjs')], { cwd: join(ROOT, 'site'), quiet: true })
 copyDir(join(ROOT, 'site', 'dist'), siteOut)
 mkdirSync(join(siteOut, 'tanitim'), { recursive: true })

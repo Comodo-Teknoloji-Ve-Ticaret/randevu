@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { landings } from './src/landings.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url))
 const cfg = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'))
@@ -74,11 +75,83 @@ const values = {
   email: esc(cfg.email),
 }
 
-let html = readFileSync(join(root, 'src/index.html'), 'utf8')
-html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => {
-  if (!(k in values)) throw new Error(`Şablonda bilinmeyen alan: ${m}`)
-  return values[k]
+// ── Ortak parçalar: alt bilgi, telefondaki sabit çağrı çubuğu, menü/animasyon/ölçüm betiği ─────────────────
+// base: ana sayfada '' (bölüm bağlantıları #…), açılış sayfalarında '/' (ana sayfanın bölümlerine gider)
+const arrow = '<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>'
+const footer = (base) => `<footer class="foot">
+    <div class="wrap">
+      <div class="foot-in">
+        <div>
+          <img class="brand-logo" src="${base || ''}assets/brand/logo.png" alt="${values.name}" width="520" height="120" loading="lazy" />
+          <p>Kuaför, berber ve güzellik salonları için online randevu, kasa ve müşteri yönetimi.</p>
+        </div>
+        <div>
+          <h3>Ürün</h3>
+          <ul><li><a href="${base}#nedir">${values.name} nedir?</a></li><li><a href="${base}#karsilastirma">Karşılaştırma</a></li><li><a href="${base}#ozellikler">Özellikler</a></li><li><a href="${base}#fiyat">Fiyat</a></li><li><a href="${base}#sss">Sık sorulanlar</a></li><li><a href="/demo/">Canlı demo</a></li></ul>
+        </div>
+        <div>
+          <h3>Çözümler</h3>
+          <ul>${landings.map((l) => `<li><a href="/${l.slug}/">${esc(l.label)}</a></li>`).join('')}</ul>
+        </div>
+        <div>
+          <h3>İletişim</h3>
+          <ul><li><a href="${values.telHref}">${values.phone}</a></li><li><a href="${values.wa}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="${values.mailHref}">${values.email}</a></li><li><a href="/panel/#/giris">Salon girişi</a></li></ul>
+        </div>
+      </div>
+      <p class="foot-bottom">© ${values.year} ${values.company}. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>`
+const mobileCta = (waHref) => `<a class="wa-float" href="${waHref}" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın" data-loc="yuzen"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></a>
+  <div class="mcta" data-loc="alt-cubuk"><a class="btn btn-dark" href="/demo/">Canlı demo</a><a class="btn btn-wa" href="${waHref}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a></div>`
+// Ölçüm: WhatsApp, telefon, demo, e-posta ve panel tıklamaları dataLayer'a olay olarak gider (GTM → Google Ads dönüşümü).
+const siteJs = `<script>
+    (function () {
+      var top = document.querySelector('.top'), btn = top && top.querySelector('.menu-btn');
+      if (btn) {
+        btn.addEventListener('click', function () { var o = top.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); btn.setAttribute('aria-label', o ? 'Menüyü kapat' : 'Menüyü aç'); });
+        top.querySelectorAll('.mnav a').forEach(function (a) { a.addEventListener('click', function () { top.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
+      }
+    })();
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.1 });
+      els.forEach(function (e) { io.observe(e); });
+    })();
+    (function () {
+      var m = document.querySelector('.mcta'); if (!m) return;
+      document.body.classList.add('has-mcta');
+      var on = false; function f() { var s = window.scrollY > 480; if (s !== on) { on = s; m.classList.toggle('on', s); } }
+      window.addEventListener('scroll', f, { passive: true }); f();
+    })();
+    (function () {
+      window.dataLayer = window.dataLayer || [];
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+        var h = a.getAttribute('href') || '', ev = null;
+        if (/wa\\.me\\//.test(h)) ev = 'whatsapp_click';
+        else if (/^tel:/.test(h)) ev = 'phone_click';
+        else if (/^mailto:/.test(h)) ev = 'email_click';
+        else if (/(^|\\/)demo\\/?$/.test(h.split('#')[0])) ev = 'demo_click';
+        else if (/(^|\\/)panel\\//.test(h)) ev = 'panel_click';
+        if (!ev) return;
+        var box = a.closest('[data-loc], section[id], header, footer, section');
+        var loc = box ? (box.getAttribute('data-loc') || box.id || box.tagName.toLowerCase()) : '';
+        window.dataLayer.push({ event: ev, cta_location: loc, page_path: location.pathname });
+      }, true);
+    })();
+  </script>`
+values.solutions = landings.map((l) => `<a href="/${l.slug}/">${esc(l.label)}${arrow}</a>`).join('')
+values.footer = footer('')
+values.mobileCta = mobileCta(values.wa)
+values.siteJs = siteJs
+const fill = (tpl, vals) => tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => {
+  if (!(k in vals)) throw new Error(`Şablonda bilinmeyen alan: ${m}`)
+  return vals[k]
 })
+
+const indexSrc = readFileSync(join(root, 'src/index.html'), 'utf8')
+let html = fill(indexSrc, values)
 // Önbellek: stil dosyası içeriğe göre sürümlenir; tarayıcı yeni sayfayı eski CSS ile birleştiremez
 const cssHash = createHash('sha1').update(readFileSync(join(root, 'assets/site.css'))).digest('hex').slice(0, 10)
 html = html.replaceAll('assets/site.css"', `assets/site.css?v=${cssHash}"`)
@@ -112,9 +185,58 @@ rmSync(out, { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
 writeFileSync(join(out, 'index.html'), html)
 cpSync(join(root, 'assets'), join(out, 'assets'), { recursive: true })
+
+// ── Açılış sayfaları: /<slug>/index.html ───────────────────────────────────────
+const icons = indexSrc.match(/<svg width="0" height="0"[\s\S]*?<\/svg>/)[0]
+const landingSrc = readFileSync(join(root, 'src/landing.html'), 'utf8')
+const priced = (t) => t.replaceAll('{{priceMonthly}}', cfg.priceMonthly).replaceAll('{{priceYearly}}', cfg.priceYearly)
+for (const l of landings) {
+  if (l.title.length > 60) console.warn(`⚠️  ${l.slug}: başlık ${l.title.length} karakter (Google ~60'tan sonrasını keser)`)
+  if (l.description.length > 160) console.warn(`⚠️  ${l.slug}: açıklama ${l.description.length} karakter`)
+  const url = `${site}${l.slug}/`
+  const faqItems = l.faq.map((f) => ({ q: priced(f.q), a: priced(f.a) }))
+  const lpWa = esc(waLink(l.waText))
+  const vals = {
+    ...values,
+    icons,
+    lpTitle: esc(l.title), lpDescription: esc(l.description), lpUrl: esc(url), lpLabel: esc(l.label),
+    lpEyebrow: esc(l.eyebrow), lpH1: esc(l.h1), lpH1Accent: esc(l.h1Accent), lpLead: l.lead,
+    lpShot: l.shot, lpShotAlt: esc(l.shotAlt), lpWa,
+    lpPains: l.pains.map((x) => `<article class="pain reveal"><span class="q">Sorun</span><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p></article>`).join('\n          '),
+    lpFeatures: l.features.map((x) => `<article class="card reveal"><span class="ib"><svg class="ic" aria-hidden="true"><use href="#${x.icon}"/></svg></span><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p></article>`).join('\n          '),
+    lpFaq: faqItems.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n          '),
+    lpRelated: [...landings.filter((x) => x !== l).map((x) => `<a href="/${x.slug}/">${esc(x.label)}${arrow}</a>`)].join(''),
+    footer: footer('/'),
+    mobileCta: mobileCta(lpWa),
+  }
+  let page = fill(landingSrc, vals)
+  page = page.replaceAll('/assets/site.css"', `/assets/site.css?v=${cssHash}"`)
+  const pageLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', '@id': url + '#sayfa', url, name: l.title, description: l.description, inLanguage: 'tr-TR',
+        isPartOf: { '@id': site + '#website' }, about: { '@id': site + '#app' }, breadcrumb: { '@id': url + '#konum' },
+        primaryImageOfPage: { '@type': 'ImageObject', url: `${site}assets/shots/${l.shot}.webp` } },
+      { '@type': 'BreadcrumbList', '@id': url + '#konum', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: cfg.name, item: site },
+        { '@type': 'ListItem', position: 2, name: l.label, item: url },
+      ] },
+      { '@type': 'SoftwareApplication', '@id': site + '#app', name: cfg.name, url: site, applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web tarayıcısı (bilgisayar, tablet, telefon)', inLanguage: 'tr-TR',
+        offers: [
+          { '@type': 'Offer', name: 'Tam Paket · Aylık', price: String(monthly), priceCurrency: 'TRY', url: url + '#fiyat' },
+          { '@type': 'Offer', name: 'Tam Paket · Yıllık (365 gün)', price: String(yearly), priceCurrency: 'TRY', url: url + '#fiyat' },
+        ] },
+      { '@type': 'FAQPage', '@id': url + '#sss', mainEntity: faqItems.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+    ],
+  }
+  page = page.replace('<!--JSONLD-->', `<script type="application/ld+json">${JSON.stringify(pageLd).replace(/</g, '\\u003c')}</script>`)
+  mkdirSync(join(out, l.slug), { recursive: true })
+  writeFileSync(join(out, l.slug, 'index.html'), page)
+}
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /panel/\nDisallow: /demo/\nDisallow: /api/\n\nSitemap: https://${values.domainUrl}/sitemap.xml\n`)
 const today = new Date().toISOString().slice(0, 10)
-writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>\n`)
+writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${site}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n${landings.map((l) => `<url><loc>${site}${l.slug}/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`).join('\n')}\n</urlset>\n`)
 // GEO: yapay zekâ arama motorları için özet (llms.txt) — sayfadaki bilgilerden üretilir
 writeFileSync(join(out, 'llms.txt'), `# ${cfg.name}
 
@@ -131,6 +253,9 @@ writeFileSync(join(out, 'llms.txt'), `# ${cfg.name}
 
 ## Özellikler
 ${features.map((f) => '- ' + f).join('\n')}
+
+## Çözüm sayfaları
+${landings.map((l) => `- [${l.label}](${site}${l.slug}/): ${l.description}`).join('\n')}
 
 ## Sık sorulan sorular
 ${faq.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}

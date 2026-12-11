@@ -12,7 +12,7 @@ import { formatDate, nowMinutesIstanbul, todayIstanbul } from '../domain/time'
 import type { DB } from '../application/db'
 import { httpStore, useDbSnapshot, useStore } from '../infrastructure'
 import { resetLocalCredentials } from '../infrastructure/storeHelpers'
-import { demoContactUrl, liveDemo } from '../infrastructure/storage'
+import { demoContactUrl, liveDemo, track } from '../infrastructure/storage'
 import { apiFetch, apiMode, demoMode } from '../infrastructure/api'
 import { buildSeed } from '../infrastructure/seed'
 import { Avatar, cx, Popover, useConfirm, useIsMobile, useToast } from './index'
@@ -181,7 +181,7 @@ function DemoBar({ onTour }: { onTour: () => void }) {
             store.reset(); await resetLocalCredentials(); toast('Demo ilk hâline döndü')
           }
         }}><RotateCcw /><span className="m-hide">Sıfırla</span></button>
-        {contact && <a className="btn btn-primary btn-sm" href={contact} target="_blank" rel="noopener noreferrer"><MessageCircle />Bilgi al</a>}
+        {contact && <a className="btn btn-primary btn-sm" href={contact} target="_blank" rel="noopener noreferrer" onClick={() => track('whatsapp_click', 'demo-serit')}><MessageCircle />Bilgi al</a>}
       </div>
     </div>
   )

@@ -91,7 +91,7 @@ public class BatchTests(TestApp app) : IClassFixture<TestApp>
         var t = (await Find(c, "tenants", "t_a"))!;
         t["slug"] = "salon-b";
         await AssertStatus(HttpStatusCode.Conflict, Batch(c, [Up("tenants", t)]), "Bu online randevu adresi");
-        foreach (var reserved in new[] { "api", "panel", "tanitim", "demo" }) // kısa link alanadi/<ad> sitenin yollarıyla çakışmamalı
+        foreach (var reserved in new[] { "api", "panel", "tanitim", "demo", "kuafor-randevu-programi" }) // kısa link alanadi/<ad> sitenin yollarıyla çakışmamalı
         {
             t["slug"] = reserved;
             await AssertStatus(HttpStatusCode.Conflict, Batch(c, [Up("tenants", t)]), "Bu online randevu adresi");
