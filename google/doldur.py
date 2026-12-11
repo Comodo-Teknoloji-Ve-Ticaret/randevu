@@ -21,13 +21,13 @@ campaigns = [
     {  # Tüm 20 TL buraya: yalnız Google arama, yüksek niyetli kelimeler, elle TBM (bütçe ve tıklama maliyeti kontrolde)
         'Campaign status': 'Paused', 'Campaign': SEARCH, 'Campaign type': 'Search', 'Networks': 'Google search',
         'Budget': '20.00', 'Delivery method': 'Standard', 'Budget type': 'Daily', 'Bid strategy type': 'Manual CPC',
-        'Language': 'tr', 'Location': 'Turkey', 'Label': 'randevunhazir',
+        'Language': 'tr', 'Location': 'Turkiye', 'Label': 'randevunhazir',
         'Final URL suffix': UTM.format(c='arama_salon_yazilimi'), 'EU political ads': 'No',
     },
     {  # Hazırda bekler: bütçe günde 40 TL'yi geçince ve yeniden pazarlama listesi ~100 kişiye ulaşınca açılır
         'Campaign status': 'Paused', 'Campaign': DISPLAY, 'Campaign type': 'Display', 'Networks': 'Display Network',
         'Budget': '10.00', 'Delivery method': 'Standard', 'Budget type': 'Daily', 'Bid strategy type': 'Maximize clicks',
-        'Language': 'tr', 'Location': 'Turkey', 'Label': 'randevunhazir; hazirda-bekliyor',
+        'Language': 'tr', 'Location': 'Turkiye', 'Label': 'randevunhazir; hazirda-bekliyor',
         'Final URL suffix': UTM.format(c='goruntulu_yeniden_pazarlama').replace('&utm_term={keyword}', ''), 'EU political ads': 'No',
     },
 ]
